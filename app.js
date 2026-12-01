@@ -88,6 +88,7 @@ const state = {
   user: null,
   draftRef: null,
   page: "caisse",
+  balances: [],
   busy: false
 };
 
@@ -333,12 +334,13 @@ async function loadData(silent = false) {
   try {
     const shop = eq(state.shop.id);
 
-    const [products, tiers, accounts, categories, transactions] = await Promise.all([
+    const [products, tiers, accounts, categories, transactions, balances] = await Promise.all([
       Api.select("products", { select: "*", shop_id: shop, active: "eq.true", order: "name.asc" }),
       Api.select("parties", { select: "*", shop_id: shop, active: "eq.true", order: "name.asc" }),
       Api.select("accounts", { select: "*", shop_id: shop, active: "eq.true", order: "name.asc" }),
       Api.select("categories", { select: "*", shop_id: shop, active: "eq.true", order: "name.asc" }),
-      Api.select("transactions", { select: "*", shop_id: shop, status: "eq.valide", order: "occurred_at.desc", limit: 500 })
+      Api.select("transactions", { select: "*", shop_id: shop, status: "eq.valide", order: "occurred_at.desc", limit: 500 }),
+      Api.select("account_balances", { select: "*", shop_id: shop, order: "name.asc" })
     ]);
 
     state.products = products.map(toProduct);
@@ -346,6 +348,7 @@ async function loadData(silent = false) {
     state.accounts = accounts.map(toAccount);
     state.categories = categories.map(toCategory);
     state.transactions = transactions.map(toTransaction);
+    state.balances = balances;
 
     if (!state.categoryId) state.categoryId = defaultCategory();
 
@@ -354,6 +357,7 @@ async function loadData(silent = false) {
     renderExpress();
     renderHistory();
     updateDashboard();
+    renderBalances();
 
     setStatus("Connecté", "ok");
     if (!silent) notify("Données actualisées.");
@@ -364,6 +368,65 @@ async function loadData(silent = false) {
   } finally {
     setBusy(false);
   }
+}
+
+// Soldes des comptes, affichés en haut de la caisse
+function renderBalances() {
+  const box = $("balance-strip");
+
+  if (!state.balances.length || state.role === "cashier") {
+    box.classList.add("hidden");
+    return;
+  }
+
+  const order = { cash: 0, wave: 1, orange_money: 2, bank: 3, receivable: 4 };
+  const shown = state.balances
+    .filter(account => account.kind !== "bank" && account.kind !== "other" || Number(account.balance) !== 0)
+    .sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
+
+  box.innerHTML = shown.map(account => `
+    <div class="balance ${account.kind === "receivable" ? "balance-credit" : ""}">
+      <span class="balance-logo">${accountLogo(account.kind)}</span>
+      <span class="balance-text">
+        <small>${account.kind === "receivable" ? "Crédits à recevoir" : escapeHTML(KIND_LABEL[account.kind] || account.name)}</small>
+        <strong class="${Number(account.balance) < 0 ? "amt-dep" : ""}">${money(Number(account.balance))}</strong>
+      </span>
+    </div>
+  `).join("");
+
+  box.classList.remove("hidden");
+}
+
+// Mise à jour automatique : un caissier vend pendant que le propriétaire regarde ses soldes
+let liveTimer = null;
+
+async function refreshLive() {
+  if (!state.shop || state.busy || document.hidden || navigator.onLine === false) return;
+
+  try {
+    const shop = eq(state.shop.id);
+    const [balances, transactions] = await Promise.all([
+      Api.select("account_balances", { select: "*", shop_id: shop, order: "name.asc" }),
+      Api.select("transactions", { select: "*", shop_id: shop, status: "eq.valide", order: "occurred_at.desc", limit: 500 })
+    ]);
+
+    state.balances = balances;
+    state.transactions = transactions.map(toTransaction);
+    renderBalances();
+    updateDashboard();
+    renderHistory();
+  } catch (error) {
+    console.warn("Mise à jour automatique impossible :", error.message);
+  }
+}
+
+function startLive() {
+  if (liveTimer) return;
+
+  liveTimer = window.setInterval(refreshLive, 30000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshLive();
+  });
 }
 
 function setStatus(text, kind) {
@@ -1517,6 +1580,14 @@ function saveFile(file) {
 
 // L'image est préparée dès l'ouverture du reçu, pour que le partage soit immédiat.
 
+// Le PDF est placé dans l'espace privé de la boutique, et on obtient un lien valable 30 jours.
+async function uploadReceiptLink(file) {
+  const path = `${state.shop.id}/${uuid()}.pdf`;
+
+  await Api.upload("receipts", path, file);
+  return Api.sign("receipts", path, 60 * 60 * 24 * 30);
+}
+
 async function sendReceiptWhatsApp() {
   const receipt = state.lastReceipt;
   if (!receipt || state.sheetKind !== "receipt") return;
@@ -1531,25 +1602,36 @@ async function sendReceiptWhatsApp() {
   const message = whatsappText(receipt);
   const chat = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
+  // 1. Téléphone : la feuille de partage envoie le PDF directement dans WhatsApp.
+  const canShareFiles = navigator.canShare && navigator.canShare({ files: [new File(["x"], "recu.pdf", { type: "application/pdf" })] });
+
+  // 2. Sinon : la fenêtre WhatsApp s'ouvre tout de suite, puis reçoit le message avec le lien du reçu.
+  const chatWindow = canShareFiles ? null : window.open("", "_blank");
+
   try {
     const file = await receiptPdfFile();
 
-    // Téléphone : la feuille de partage envoie le PDF directement dans WhatsApp.
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (canShareFiles) {
       await navigator.share({ files: [file], text: message });
       return;
     }
 
-    // Ordinateur : le PDF est enregistré, puis la discussion s'ouvre pour qu'on le joigne.
-    saveFile(file);
-    notify("Reçu PDF enregistré. Dans WhatsApp, joignez-le avec le trombone ou glissez-le dans la discussion.");
+    notify("Préparation du lien du reçu...");
+    const link = await uploadReceiptLink(file);
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message + "\nVotre reçu : " + link)}`;
+
+    if (chatWindow) chatWindow.location.href = url;
+    else window.open(url, "_blank");
+    return;
   } catch (error) {
     if (error && error.name === "AbortError") return;
     console.error(error);
-    notify("Le PDF n'a pas pu être créé : seul le message texte est envoyé.", true);
   }
 
-  window.open(chat, "_blank");
+  // 3. Dernier recours : le message seul
+  notify("Le reçu n'a pas pu être joint : seul le message est envoyé.", true);
+  if (chatWindow) chatWindow.location.href = chat;
+  else window.open(chat, "_blank");
 }
 
 // Clôture de caisse
@@ -1870,6 +1952,7 @@ async function initializeApp() {
 
   bindPageEvents();
   bindManagementEvents();
+  bindTeamEvents();
   startAuth();
 }
 

@@ -4,6 +4,33 @@
 
 let authBound = false;
 
+// ---------- Identifiant : e-mail ou numéro de téléphone ----------
+const PHONE_DOMAIN = ((window.GESTI_CONFIG || {}).phoneDomain || "gesti-local.app").toLowerCase();
+
+// Retourne l'identifiant de connexion, ou une chaîne vide s'il n'est pas valide.
+// Un numéro devient 22177xxxxxxx@domaine : même chose pour s'inscrire et se connecter.
+function loginId(value) {
+  const text = String(value || "").trim();
+
+  if (text.includes("@")) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text) ? text.toLowerCase() : "";
+
+  let digits = text.replace(/\D/g, "");
+  if (digits.length === 9) digits = "221" + digits;
+  return digits.length >= 11 && digits.length <= 15 ? `${digits}@${PHONE_DOMAIN}` : "";
+}
+
+const isPhoneLogin = login => String(login || "").toLowerCase().endsWith("@" + PHONE_DOMAIN);
+
+// Affiche un numéro lisible à la place de l'identifiant technique
+function displayLogin(login) {
+  if (!isPhoneLogin(login)) return login || "";
+
+  const digits = login.split("@")[0];
+  const local = digits.startsWith("221") ? digits.slice(3) : digits;
+  const spaced = local.length === 9 ? local.replace(/(\d{2})(\d{3})(\d{2})(\d{2})/, "$1 $2 $3 $4") : local;
+  return (digits.startsWith("221") ? "+221 " : "+") + spaced;
+}
+
 function showAuth(pane, message, ok = false) {
   $("auth").classList.remove("hidden");
   document.querySelectorAll(".auth-pane").forEach(el => {
@@ -102,7 +129,10 @@ function bindAuthEvents() {
     setAuthMessage("");
 
     try {
-      const session = await Api.signIn($("login-email").value.trim(), $("login-password").value);
+      const login = loginId($("login-email").value);
+      if (!login) throw new Error("Entrez une adresse e-mail ou un numéro de téléphone valide.");
+
+      const session = await Api.signIn(login, $("login-password").value);
       await enterApp(session);
     } catch (error) {
       setAuthMessage(error.message);
@@ -115,7 +145,12 @@ function bindAuthEvents() {
     event.preventDefault();
     const form = event.currentTarget;
     const password = $("signup-password").value;
+    const login = loginId($("signup-email").value);
 
+    if (!login) {
+      setAuthMessage("Entrez une adresse e-mail ou un numéro de téléphone valide.");
+      return;
+    }
     if (password.length < 8) {
       setAuthMessage("Le mot de passe doit contenir au moins 8 caractères.");
       return;
@@ -129,10 +164,12 @@ function bindAuthEvents() {
     setAuthMessage("");
 
     try {
-      const result = await Api.signUp($("signup-email").value.trim(), password);
+      const result = await Api.signUp(login, password);
 
       if (result.session) {
         await enterApp(result.session);
+      } else if (isPhoneLogin(login)) {
+        setAuthMessage("Ce compte demande une confirmation par e-mail. Utilisez une adresse e-mail, ou demandez à l'administrateur de désactiver la confirmation.");
       } else {
         $("login-email").value = $("signup-email").value.trim();
         showAuth("login", "Compte créé. Un e-mail de confirmation vous a été envoyé : cliquez sur le lien qu'il contient, puis connectez-vous.", true);
@@ -150,7 +187,13 @@ function bindAuthEvents() {
     lockForm(form, true);
 
     try {
-      await Api.resetPassword($("reset-email").value.trim());
+      const login = loginId($("reset-email").value);
+      if (!login) throw new Error("Entrez l'adresse e-mail de votre compte.");
+      if (isPhoneLogin(login)) {
+        throw new Error("Un compte créé avec un numéro n'a pas d'e-mail de récupération. Demandez au propriétaire de la boutique de vous aider.");
+      }
+
+      await Api.resetPassword(login);
       showAuth("login", "Si un compte existe avec cet e-mail, un message de réinitialisation vient d'être envoyé.", true);
     } catch (error) {
       setAuthMessage(error.message);
@@ -183,6 +226,55 @@ function bindAuthEvents() {
       setAuthMessage(error.message);
     } finally {
       lockForm(form, false);
+    }
+  });
+
+  $("form-join").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    lockForm(form, true);
+    setAuthMessage("");
+
+    try {
+      const shopId = await Api.rpc("accept_invitation", { p_code: $("join-code").value });
+
+      if (!shopId) {
+        setAuthMessage("Code invalide, expiré ou déjà utilisé. Demandez un nouveau code au propriétaire.");
+        return;
+      }
+
+      store.set("gl-shop", shopId);
+      await enterApp(Api.session());
+    } catch (error) {
+      setAuthMessage(error.message);
+    } finally {
+      lockForm(form, false);
+    }
+  });
+
+  document.querySelectorAll("[data-toggle-password]").forEach(button => {
+    button.addEventListener("click", () => {
+      const input = $(button.dataset.togglePassword);
+      const hidden = input.type === "password";
+      input.type = hidden ? "text" : "password";
+      button.textContent = hidden ? "Masquer" : "Voir";
+    });
+  });
+
+  $("btn-change-password").addEventListener("click", async () => {
+    const password = $("new-password").value;
+
+    if (password.length < 8) {
+      notify("Le nouveau mot de passe doit contenir au moins 8 caractères.", true);
+      return;
+    }
+
+    try {
+      await Api.updateUser({ password });
+      $("new-password").value = "";
+      notify("Mot de passe modifié.");
+    } catch (error) {
+      notify(error.message, true);
     }
   });
 

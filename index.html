@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f5b44">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="images/icon-192.png">
-  <title>GESTI-LOCAL</title>
+  <title>GESTI-LOCAL | Caisse</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,14 +33,15 @@
   <div class="shell">
     <aside id="sidebar" class="sidebar">
       <nav class="nav">
-      <button class="nav-item" data-page="dashboard" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tableau de bord</span></button>
-      <button class="nav-item" data-page="caisse" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Caisse</span></button>
-      <button class="nav-item" data-page="transactions" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Transactions</span></button>
-      <button class="nav-item" data-page="tresorerie" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 14h2"/></svg><span>Trésorerie</span></button>
-      <button class="nav-item" data-page="creances" type="button"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Crédits clients</span></button>
-      <button class="nav-item" data-page="produits" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Produits et services</span></button>
-      <button class="nav-item" data-page="tiers" type="button"><svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.5 2.6 3.5 6"/></svg><span>Clients et fournisseurs</span></button>
-      <button class="nav-item" data-page="categories" type="button"><svg viewBox="0 0 24 24" class="ico"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"/></svg><span>Catégories</span></button>
+      <button class="nav-item" data-page="dashboard" type="button" title="Tableau de bord"><svg viewBox="0 0 24 24" class="ico"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tableau de bord</span></button>
+      <button class="nav-item" data-page="caisse" type="button" title="Caisse"><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Caisse</span></button>
+      <button class="nav-item" data-page="transactions" type="button" title="Transactions"><svg viewBox="0 0 24 24" class="ico"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Transactions</span></button>
+      <button class="nav-item" data-page="tresorerie" type="button" title="Trésorerie"><svg viewBox="0 0 24 24" class="ico"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 14h2"/></svg><span>Trésorerie</span></button>
+      <button class="nav-item" data-page="creances" type="button" title="Crédits clients"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Crédits clients</span></button>
+      <button class="nav-item" data-page="produits" type="button" title="Produits et services"><svg viewBox="0 0 24 24" class="ico"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Produits et services</span></button>
+      <button class="nav-item" data-page="tiers" type="button" title="Clients et fournisseurs"><svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.5 2.6 3.5 6"/></svg><span>Clients et fournisseurs</span></button>
+      <button class="nav-item" data-page="categories" type="button" title="Catégories"><svg viewBox="0 0 24 24" class="ico"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"/></svg><span>Catégories</span></button>
+        <button class="nav-item" data-page="equipe" type="button" title="Équipe"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5M19 5v4M17 7h4"/></svg><span>Équipe</span></button>
       </nav>
       <div class="nav-bottom">
         <button id="open-settings" class="nav-item" type="button"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Paramètres</span></button>
@@ -83,6 +84,8 @@
 
       <section id="page-caisse" class="page">
       <div class="container">
+
+    <section id="balance-strip" class="balances hidden" aria-label="Soldes des comptes"></section>
 
     <section class="kpis" aria-label="Indicateurs du jour">
       <article class="kpi kpi-rec">
@@ -384,6 +387,35 @@
           <div class="panel"><div class="panel-heading"><h2>Dépenses</h2><button class="mini" data-add-cat="depense" type="button">+ Ajouter</button></div><ul class="cat-list" id="cat-list-depense"></ul></div>
         </div>
       </section>
+
+      <section id="page-equipe" class="page hidden">
+        <div class="page-head"><div><h1>Équipe</h1><p class="muted">Invitez vos gérants et vos caissiers. Chacun a son propre compte et son propre mot de passe.</p></div></div>
+        <div class="panel invite-panel">
+          <h2>Inviter une personne</h2>
+          <p class="muted small">Choisissez son rôle et créez un code. Donnez-lui ce code : elle crée son compte avec son e-mail ou son numéro de téléphone, puis saisit le code pour rejoindre votre boutique. Le code est valable 7 jours et ne sert qu'une fois.</p>
+          <div class="toolbar">
+            <div class="field grow-2"><label for="team-role">Rôle</label>
+              <select id="team-role">
+                <option value="cashier">Caissier : vend et enregistre les dépenses</option>
+                <option value="manager">Gérant : voit les rapports et gère les fiches</option>
+              </select></div>
+            <div class="field"><label>&nbsp;</label><button id="team-invite" class="btn btn-primary" type="button">Créer un code d'invitation</button></div>
+          </div>
+          <div id="team-code-box" class="code-box hidden"></div>
+        </div>
+        <div class="grid-2 equal">
+          <div class="panel"><h2>Membres</h2>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Personne</th><th>Rôle</th><th class="hide-sm">Depuis</th><th></th></tr></thead>
+              <tbody id="team-members"></tbody>
+            </table></div></div>
+          <div class="panel"><h2>Invitations en attente</h2>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Code</th><th>Rôle</th><th class="hide-sm">Expire</th><th></th></tr></thead>
+              <tbody id="team-invitations"></tbody>
+            </table></div></div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -426,6 +458,11 @@
 
     <div class="sep">Mon compte</div>
     <p class="muted small">Connecté en tant que <b id="account-email"></b> (<span id="account-role"></span>).</p>
+    <div class="field">
+      <label for="new-password">Nouveau mot de passe (8 caractères minimum)</label>
+      <input id="new-password" type="password" autocomplete="new-password">
+    </div>
+    <button id="btn-change-password" class="btn btn-light btn-block" type="button">Changer le mot de passe</button>
     <button id="btn-logout" class="btn btn-light btn-block" type="button">Se déconnecter</button>
 
     <div class="modal-actions">
@@ -441,8 +478,8 @@
 
       <form id="form-login" class="auth-pane" data-pane="login">
         <h2>Connexion</h2>
-        <label>E-mail<input id="login-email" type="email" autocomplete="email" required></label>
-        <label>Mot de passe<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <label>E-mail ou téléphone<input id="login-email" type="text" inputmode="email" autocomplete="username" placeholder="nom@exemple.com ou 77 000 00 00" required></label>
+        <label>Mot de passe<span class="pw"><input id="login-password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle" data-toggle-password="login-password">Voir</button></span></label>
         <button class="btn-go btn-go-ok" type="submit">Se connecter</button>
         <button class="auth-link" type="button" data-go="reset">Mot de passe oublié ?</button>
         <button class="auth-link" type="button" data-go="signup">Pas encore de compte ? Créer un compte</button>
@@ -450,8 +487,8 @@
 
       <form id="form-signup" class="auth-pane" data-pane="signup">
         <h2>Créer mon compte</h2>
-        <label>E-mail<input id="signup-email" type="email" autocomplete="email" required></label>
-        <label>Mot de passe (8 caractères minimum)<input id="signup-password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>E-mail ou téléphone<input id="signup-email" type="text" inputmode="email" autocomplete="username" placeholder="nom@exemple.com ou 77 000 00 00" required></label>
+        <label>Mot de passe (8 caractères minimum)<span class="pw"><input id="signup-password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-toggle" data-toggle-password="signup-password">Voir</button></span></label>
         <label>Confirmer le mot de passe<input id="signup-password2" type="password" autocomplete="new-password" minlength="8" required></label>
         <button class="btn-go btn-go-ok" type="submit">Créer mon compte</button>
         <button class="auth-link" type="button" data-go="login">J'ai déjà un compte</button>
@@ -459,20 +496,28 @@
 
       <form id="form-reset" class="auth-pane" data-pane="reset">
         <h2>Mot de passe oublié</h2>
-        <label>E-mail<input id="reset-email" type="email" autocomplete="email" required></label>
+        <label>Adresse e-mail du compte<input id="reset-email" type="text" inputmode="email" autocomplete="username" required></label>
         <button class="btn-go btn-go-ok" type="submit">Envoyer le lien</button>
         <button class="auth-link" type="button" data-go="login">Retour à la connexion</button>
       </form>
 
-      <form id="form-shop" class="auth-pane" data-pane="shop">
-        <h2>Votre commerce</h2>
-        <p class="muted small">Dernière étape : ces informations apparaîtront sur vos reçus. Vous pourrez les modifier dans les paramètres.</p>
-        <label>Nom du commerce<input id="shop-new-name" type="text" autocomplete="organization" required></label>
-        <label>Téléphone<input id="shop-new-phone" type="tel" autocomplete="tel" placeholder="+221 ..."></label>
-        <label>Adresse<input id="shop-new-address" type="text" autocomplete="street-address" placeholder="Quartier, ville"></label>
-        <button class="btn-go btn-go-ok" type="submit">Créer ma boutique</button>
+      <div class="auth-pane" data-pane="shop">
+        <h2>Bienvenue</h2>
+        <form id="form-shop" class="auth-form">
+          <p class="muted small">Vous créez votre commerce ? Ces informations apparaîtront sur vos reçus. Vous pourrez les modifier dans les paramètres.</p>
+          <label>Nom du commerce<input id="shop-new-name" type="text" autocomplete="organization" required></label>
+          <label>Téléphone<input id="shop-new-phone" type="tel" autocomplete="tel" placeholder="+221 ..."></label>
+          <label>Adresse<input id="shop-new-address" type="text" autocomplete="street-address" placeholder="Quartier, ville"></label>
+          <button class="btn-go btn-go-ok" type="submit">Créer ma boutique</button>
+        </form>
+        <div class="auth-sep"><span>ou</span></div>
+        <form id="form-join" class="auth-form">
+          <p class="muted small">Un propriétaire vous a invité ? Entrez le code qu'il vous a donné.</p>
+          <label>Code d'invitation<input id="join-code" type="text" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" required></label>
+          <button class="btn-go btn-go-receipt" type="submit">Rejoindre la boutique</button>
+        </form>
         <button class="auth-link" type="button" data-logout="1">Se déconnecter</button>
-      </form>
+      </div>
 
       <div class="auth-pane" data-pane="config">
         <h2>Configuration à terminer</h2>
@@ -499,6 +544,7 @@
   <script src="app.js"></script>
   <script src="pages.js"></script>
   <script src="pages-gestion.js"></script>
+  <script src="pages-equipe.js"></script>
   <script src="auth.js"></script>
 </body>
 </html>

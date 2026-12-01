@@ -236,6 +236,29 @@ const Api = (() => {
     body: JSON.stringify(patch)
   });
 
+  const remove = (table, filters) => request(`/rest/v1/${table}?${query(filters)}`, {
+    method: "DELETE",
+    headers: { Prefer: "return=representation" }
+  });
+
+  // Changer le mot de passe (ou d'autres informations) de la personne connectée
+  const updateUser = attributes => request("/auth/v1/user", {
+    method: "PUT",
+    headers: JSON_HEADERS,
+    body: JSON.stringify(attributes)
+  });
+
+  // Lien temporaire vers un fichier privé (durée en secondes)
+  async function sign(bucket, path, expiresIn) {
+    const encoded = path.split("/").map(encodeURIComponent).join("/");
+    const data = await request(`/storage/v1/object/sign/${bucket}/${encoded}`, {
+      method: "POST",
+      headers: JSON_HEADERS,
+      body: JSON.stringify({ expiresIn })
+    });
+    return base + "/storage/v1" + data.signedURL;
+  }
+
   async function upload(bucket, path, blob) {
     await ensureFresh();
     const encoded = path.split("/").map(encodeURIComponent).join("/");
@@ -260,6 +283,9 @@ const Api = (() => {
     rpc,
     insert,
     update,
+    remove,
+    updateUser,
+    sign,
     upload
   };
 })();

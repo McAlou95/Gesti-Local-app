@@ -178,11 +178,14 @@ const PAGES = {
   creances: () => loadCredits(),
   produits: () => loadProducts(),
   tiers: () => loadParties(),
-  categories: () => loadCategoriesPage()
+  categories: () => loadCategoriesPage(),
+  equipe: () => loadTeam()
 };
 
 function allowedPages() {
-  return state.role === "cashier" ? ["caisse", "produits", "tiers"] : Object.keys(PAGES);
+  if (state.role === "cashier") return ["caisse", "produits", "tiers"];
+  if (state.role === "manager") return Object.keys(PAGES).filter(name => name !== "equipe");
+  return Object.keys(PAGES);
 }
 
 function openSidebar() {
@@ -220,18 +223,31 @@ function startShell() {
   });
 
   $("nav-shop").textContent = state.shop.name;
-  $("nav-user").textContent = `${state.user.email} · ${ROLE_LABEL[state.role] || ""}`;
+  $("nav-user").textContent = `${displayLogin(state.user.email)} · ${ROLE_LABEL[state.role] || ""}`;
 
   const saved = store.get("gl-page");
   showPage(allowed.includes(saved) ? saved : (state.role === "cashier" ? "caisse" : "dashboard"));
+  startLive();
 }
 
 // ---------- Tableau de bord ----------
 const dash = { preset: "month", run: 0 };
 
-function statCard(kind, label, value, note) {
+// Évolution par rapport à la période précédente. goodWhenUp : une hausse est une bonne nouvelle.
+function delta(current, previous, goodWhenUp = true) {
+  if (!(previous > 0)) return current > 0 ? '<em class="delta">Nouveau</em>' : "";
+
+  const pct = Math.round(((current - previous) / previous) * 100);
+  if (pct === 0) return '<em class="delta">Stable</em>';
+
+  const good = (pct > 0) === goodWhenUp;
+  return `<em class="delta ${good ? "good" : "bad"}" title="Par rapport à la période précédente">${pct > 0 ? "+" : "-"}${Math.abs(pct)} %</em>`;
+}
+
+function statCard(kind, label, value, note, change) {
   return `
     <article class="stat stat-${kind}">
+      ${change || ""}
       <span class="stat-label">${escapeHTML(label)}</span>
       <strong>${value}</strong>
       <small>${note ? escapeHTML(note) : "&nbsp;"}</small>
@@ -247,6 +263,12 @@ async function loadDashboard() {
   const days = Math.round((parseDay(to) - parseDay(from)) / 86400000) + 1;
   const unit = days > 62 ? "month" : "day";
 
+  // Période précédente, de même durée, pour comparer
+  const prevTo = parseDay(from);
+  prevTo.setDate(prevTo.getDate() - 1);
+  const prevFrom = new Date(prevTo);
+  prevFrom.setDate(prevFrom.getDate() - (days - 1));
+
   $("dash-period").textContent = from === to ? formatDay(from) : `du ${formatDay(from)} au ${formatDay(to)}`;
   document.querySelectorAll("#dash-presets .seg-btn").forEach(button => {
     button.classList.toggle("active", button.dataset.preset === dash.preset);
@@ -259,8 +281,9 @@ async function loadDashboard() {
     const shop = state.shop.id;
     const args = { p_shop: shop, p_from: from, p_to: to };
 
-    const [overview, series, byPayment, byCategory, top, balances, debts, alerts] = await Promise.all([
+    const [overview, previous, series, byPayment, byCategory, top, balances, debts, alerts] = await Promise.all([
       Api.rpc("report_overview", args),
+      Api.rpc("report_overview", { p_shop: shop, p_from: ymd(prevFrom), p_to: ymd(prevTo) }),
       Api.rpc("report_series", { ...args, p_unit: unit }),
       Api.rpc("report_by_payment", args),
       Api.rpc("report_by_category", args),
@@ -272,7 +295,7 @@ async function loadDashboard() {
 
     if (run !== dash.run) return;
 
-    renderDashboard({ overview, series, byPayment, byCategory, top, balances, debts, alerts, unit, from, to });
+    renderDashboard({ overview, previous, series, byPayment, byCategory, top, balances, debts, alerts, unit, from, to });
   } catch (error) {
     console.error(error);
     $("dash-cards").innerHTML = "";
@@ -281,7 +304,7 @@ async function loadDashboard() {
 }
 
 function renderDashboard(data) {
-  const { overview: o, series, byPayment, byCategory, top, balances, debts, alerts, unit, from, to } = data;
+  const { overview: o, previous: before, series, byPayment, byCategory, top, balances, debts, alerts, unit, from, to } = data;
   const recettes = Number(o.recettes);
   const depenses = Number(o.depenses);
   const marge = Number(o.marge);
@@ -292,10 +315,10 @@ function renderDashboard(data) {
   const owed = debts.reduce((sum, debt) => sum + Number(debt.balance), 0);
 
   $("dash-cards").innerHTML = [
-    statCard("rec", "Recettes", money(recettes), plural(ventes, "vente")),
-    statCard("dep", "Dépenses", money(depenses), plural(Number(o.nb_depenses), "dépense")),
+    statCard("rec", "Recettes", money(recettes), plural(ventes, "vente"), delta(recettes, Number(before.recettes))),
+    statCard("dep", "Dépenses", money(depenses), plural(Number(o.nb_depenses), "dépense"), delta(depenses, Number(before.depenses), false)),
     statCard("sol", "Solde de la période", money(recettes - depenses), "Recettes moins dépenses"),
-    statCard("mar", "Marge brute", money(marge), recettes > 0 ? `Taux de marge : ${Math.round((marge / recettes) * 1000) / 10} %` : ""),
+    statCard("mar", "Marge brute", money(marge), recettes > 0 ? `Taux de marge : ${Math.round((marge / recettes) * 1000) / 10} %` : "", delta(marge, Number(before.marge))),
     statCard("neu", "Panier moyen", money(ventes ? recettes / ventes : 0), "Recette moyenne par vente"),
     statCard("neu", "Argent disponible", money(available), "Espèces, Wave, Orange Money, banque"),
     statCard("cre", "Crédits à recevoir", money(owed), plural(debts.length, "client") + " débiteur" + (debts.length > 1 ? "s" : "")),
