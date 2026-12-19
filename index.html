@@ -1,550 +1,676 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gesti-Local</title>
+  <meta name="description" content="Digital bu leer, liggéey bu yomb : un numérique clair, un travail simplifié. Gesti-Local enregistre vos ventes, vos dépenses, vos crédits et vos comptes Wave, Orange Money et espèces. Reçus PDF, envoi WhatsApp, tableau de bord.">
   <meta name="theme-color" content="#0f5b44">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="images/icon-192.png">
-  <title>GESTI-LOCAL | Caisse</title>
-  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gesti-Local | Digital bu leer, liggéey bu yomb">
+  <meta property="og:description" content="Un numérique clair, un travail simplifié. Ventes, dépenses, crédits, Wave, Orange Money et espèces : tout au même endroit.">
+  <meta property="og:image" content="images/landing/apercu-tableau-de-bord.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="landing.css">
+  <script>document.documentElement.className = "js";</script>
 </head>
 <body>
 
-  <header class="topbar">
-    <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu">
-      <svg viewBox="0 0 24 24" class="ico"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
-    <div class="brand-wrap">
-      <img id="brand-logo" class="brand" alt="Gesti-Local">
-      <span id="shop-name" class="shop-name"></span>
-    </div>
-    <div class="top-actions">
-      <span class="status" id="connection-status" title="Non connecté"><i class="dot"></i><span class="txt">Non connecté</span></span>
-      <button id="open-closing" class="btn btn-light" type="button">
-        <svg viewBox="0 0 24 24" class="ico"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span class="lbl">Clôture du jour</span>
-      </button>
-      <button id="refresh" class="btn btn-light" type="button">
-        <svg viewBox="0 0 24 24" class="ico"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg><span class="lbl">Actualiser</span>
-      </button>
+  <!-- Icônes -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h12M15 3l4 4-4 4M17 17H5M9 13l-4 4 4 4"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 14h2"/></symbol>
+      <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.5 2.6 3.5 6"/></symbol>
+      <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5M19 5v4M17 7h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+      <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v3M14 21h3M21 21h-1"/></symbol>
+      <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Bandeau de la devise -->
+  <div class="motto-bar">
+    <p><b>Digital bu leer, liggéey bu yomb</b><span> · Un numérique clair, un travail simplifié</span></p>
+  </div>
+
+  <!-- ========== EN-TÊTE ========== -->
+  <header class="top" id="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#top" aria-label="Gesti-Local, accueil"><img src="images/GESTI-LOCAL_logo.png" alt="Gesti-Local" width="190" height="48"></a>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <div class="nav-item has-menu">
+          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true">Produit <svg class="i chev"><use href="#i-chevron"/></svg></button>
+          <div class="mega">
+            <div class="mega-grid">
+              <a class="mega-link" href="#f-caisse"><span class="mi"><svg class="i"><use href="#i-bolt"/></svg></span><span><b>Vente express</b><small>Encaissez en quelques secondes</small></span></a>
+              <a class="mega-link" href="#f-depenses"><span class="mi"><svg class="i"><use href="#i-swap"/></svg></span><span><b>Recettes et dépenses</b><small>Chaque entrée et sortie classée</small></span></a>
+              <a class="mega-link" href="#f-tresorerie"><span class="mi"><svg class="i"><use href="#i-wallet"/></svg></span><span><b>Soldes des comptes</b><small>Espèces, Wave, Orange Money</small></span></a>
+              <a class="mega-link" href="#f-credits"><span class="mi"><svg class="i"><use href="#i-clock"/></svg></span><span><b>Crédits clients</b><small>Qui vous doit combien</small></span></a>
+              <a class="mega-link" href="#f-recus"><span class="mi"><svg class="i"><use href="#i-receipt"/></svg></span><span><b>Reçus et factures</b><small>PDF et envoi sur WhatsApp</small></span></a>
+              <a class="mega-link" href="#f-tableau"><span class="mi"><svg class="i"><use href="#i-chart"/></svg></span><span><b>Tableau de bord</b><small>Jour, mois, année, marges</small></span></a>
+              <a class="mega-link" href="#f-stock"><span class="mi"><svg class="i"><use href="#i-box"/></svg></span><span><b>Stock et marges</b><small>Alertes avant la rupture</small></span></a>
+              <a class="mega-link" href="#f-equipe"><span class="mi"><svg class="i"><use href="#i-team"/></svg></span><span><b>Équipe</b><small>Gérants et caissiers</small></span></a>
+            </div>
+            <a class="mega-foot" href="#bientot">Voir ce qui arrive bientôt : devis, QR code, signature <svg class="i"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="nav-item has-menu">
+          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true">Solutions <svg class="i chev"><use href="#i-chevron"/></svg></button>
+          <div class="mega mega-small">
+            <div class="mega-grid mega-one">
+              <a class="mega-link" href="#probleme"><span class="mi"><svg class="i"><use href="#i-users"/></svg></span><span><b>Pour les commerçants</b><small>Arrêtez de deviner, sachez</small></span></a>
+              <a class="mega-link" href="#f-credits"><span class="mi"><svg class="i"><use href="#i-clock"/></svg></span><span><b>Pour ceux qui vendent à crédit</b><small>Plus aucun crédit oublié</small></span></a>
+              <a class="mega-link" href="#f-equipe"><span class="mi"><svg class="i"><use href="#i-team"/></svg></span><span><b>Pour les boutiques avec une équipe</b><small>Chacun son compte et son rôle</small></span></a>
+              <a class="mega-link" href="#demarrer"><span class="mi"><svg class="i"><use href="#i-bolt"/></svg></span><span><b>Pour démarrer</b><small>Trois façons de commencer</small></span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item has-menu">
+          <button class="nav-link" type="button" aria-expanded="false" aria-haspopup="true">Ressources <svg class="i chev"><use href="#i-chevron"/></svg></button>
+          <div class="mega mega-small">
+            <div class="mega-grid mega-one">
+              <a class="mega-link" href="#faq"><span class="mi"><svg class="i"><use href="#i-chat"/></svg></span><span><b>Questions fréquentes</b><small>Les réponses, tout de suite</small></span></a>
+              <a class="mega-link" href="https://wa.me/221777610567?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20Gesti-Local." target="_blank" rel="noopener"><span class="mi"><svg class="i"><use href="#i-device"/></svg></span><span><b>Demander une démonstration</b><small>Sur WhatsApp</small></span></a>
+              <a class="mega-link" href="#apropos"><span class="mi"><svg class="i"><use href="#i-pen"/></svg></span><span><b>À propos du fondateur</b><small>Pourquoi Gesti-Local existe</small></span></a>
+              <a class="mega-link" href="#contact"><span class="mi"><svg class="i"><use href="#i-mail"/></svg></span><span><b>Nous contacter</b><small>WhatsApp, e-mail, LinkedIn</small></span></a>
+            </div>
+          </div>
+        </div>
+
+        <a class="nav-link" href="#tarifs">Tarifs</a>
+
+        <div class="nav-cta">
+          <a class="btn btn-light js-login" href="app.html">Se connecter</a>
+          <a class="btn btn-brand" href="app.html#inscription">Créer mon compte <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </nav>
+
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </header>
 
-  <div class="shell">
-    <aside id="sidebar" class="sidebar">
-      <nav class="nav">
-      <button class="nav-item" data-page="dashboard" type="button" title="Tableau de bord"><svg viewBox="0 0 24 24" class="ico"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tableau de bord</span></button>
-      <button class="nav-item" data-page="caisse" type="button" title="Caisse"><svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Caisse</span></button>
-      <button class="nav-item" data-page="transactions" type="button" title="Transactions"><svg viewBox="0 0 24 24" class="ico"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Transactions</span></button>
-      <button class="nav-item" data-page="tresorerie" type="button" title="Trésorerie"><svg viewBox="0 0 24 24" class="ico"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l2-3h12M16 14h2"/></svg><span>Trésorerie</span></button>
-      <button class="nav-item" data-page="creances" type="button" title="Crédits clients"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Crédits clients</span></button>
-      <button class="nav-item" data-page="produits" type="button" title="Produits et services"><svg viewBox="0 0 24 24" class="ico"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Produits et services</span></button>
-      <button class="nav-item" data-page="tiers" type="button" title="Clients et fournisseurs"><svg viewBox="0 0 24 24" class="ico"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.5 2.6 3.5 6"/></svg><span>Clients et fournisseurs</span></button>
-      <button class="nav-item" data-page="categories" type="button" title="Catégories"><svg viewBox="0 0 24 24" class="ico"><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"/></svg><span>Catégories</span></button>
-        <button class="nav-item" data-page="equipe" type="button" title="Équipe"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5M19 5v4M17 7h4"/></svg><span>Équipe</span></button>
-      </nav>
-      <div class="nav-bottom">
-        <button id="open-settings" class="nav-item" type="button"><svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Paramètres</span></button>
-        <div class="nav-user"><b id="nav-shop"></b><small id="nav-user"></small></div>
-      </div>
-    </aside>
-    <div id="scrim" class="scrim hidden"></div>
-    <main class="content">
+  <main id="contenu">
 
-      <section id="page-dashboard" class="page hidden">
-        <div class="page-head">
-          <div><h1>Tableau de bord</h1><p class="muted" id="dash-period"></p></div>
-          <div class="period-bar">
-            <div class="seg" id="dash-presets">
-              <button class="seg-btn" data-preset="today" type="button">Aujourd'hui</button>
-              <button class="seg-btn" data-preset="week" type="button">7 jours</button>
-              <button class="seg-btn active" data-preset="month" type="button">Ce mois</button>
-              <button class="seg-btn" data-preset="lastmonth" type="button">Mois dernier</button>
-              <button class="seg-btn" data-preset="year" type="button">Cette année</button>
-              <button class="seg-btn" data-preset="custom" type="button">Dates</button>
-            </div>
-            <span id="dash-custom" class="dates hidden"><input type="date" id="dash-from"> <input type="date" id="dash-to"></span>
+    <!-- ========== HÉROS ========== -->
+    <section class="hero">
+      <div class="ribbon" aria-hidden="true"><i class="rb rb-1"></i><i class="rb rb-2"></i><i class="rb rb-3"></i><i class="rb rb-4"></i></div>
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <p class="hero-kicker"><span class="dot"></span>Le cahier numérique des commerçants</p>
+          <h1><span class="dark">Chaque soir, sachez vraiment combien vous avez gagné.</span> <span class="soft">Enregistrez vos ventes, suivez vos crédits et voyez l'argent de vos comptes Wave, Orange Money et espèces, depuis votre téléphone.</span></h1>
+          <div class="hero-cta">
+            <a class="btn btn-brand btn-lg" href="app.html#inscription">Créer mon compte <svg class="i"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline btn-lg" href="https://wa.me/221777610567?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20Gesti-Local." target="_blank" rel="noopener">Demander une démonstration</a>
           </div>
-        </div>
-        <div class="stats" id="dash-cards"></div>
-        <div class="grid-2">
-          <div class="panel"><h2>Recettes et dépenses</h2><div id="chart-series"></div></div>
-          <div class="panel"><div class="panel-heading"><h2>Argent disponible</h2><button id="dash-go-treasury" class="mini" type="button">Détail</button></div><div id="dash-accounts"></div></div>
-        </div>
-        <div class="grid-3">
-          <div class="panel"><h2>Modes de paiement</h2><div id="chart-payment"></div></div>
-          <div class="panel"><h2>Dépenses par catégorie</h2><div id="chart-categories"></div></div>
-          <div class="panel"><h2>Produits les plus vendus</h2><div id="top-products"></div></div>
-        </div>
-        <div class="grid-2">
-          <div class="panel"><div class="panel-heading"><h2>Crédits clients à recevoir</h2><button id="dash-go-credits" class="mini" type="button">Détail</button></div><div id="dash-credits"></div></div>
-          <div class="panel"><h2>Alertes de stock</h2><div id="dash-stock"></div></div>
-        </div>
-      </section>
-
-      <section id="page-caisse" class="page">
-      <div class="container">
-
-    <section id="balance-strip" class="balances hidden" aria-label="Soldes des comptes"></section>
-
-    <section class="kpis" aria-label="Indicateurs du jour">
-      <article class="kpi kpi-rec">
-        <span class="kpi-ico"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-        <div>
-          <span class="kpi-label">Recettes du jour</span>
-          <strong id="k-rec">0 FCFA</strong>
-          <small id="k-rec-n">0 opération</small>
-        </div>
-      </article>
-      <article class="kpi kpi-dep">
-        <span class="kpi-ico"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg></span>
-        <div>
-          <span class="kpi-label">Dépenses du jour</span>
-          <strong id="k-dep">0 FCFA</strong>
-          <small id="k-dep-n">0 opération</small>
-        </div>
-      </article>
-      <article class="kpi kpi-sol" id="kpi-sol">
-        <span class="kpi-ico"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></span>
-        <div>
-          <span class="kpi-label">Solde du jour</span>
-          <strong id="k-sol">0 FCFA</strong>
-          <small id="k-date">-</small>
-        </div>
-      </article>
-    </section>
-
-    <section class="layout">
-
-      <div class="panel">
-        <div class="flux">
-          <button class="flux-btn flux-rec active" data-flux="Recette" type="button">
-            <span class="flux-ico"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-            <span class="flux-text"><b>Recette</b><small>Vente</small></span>
-          </button>
-          <button class="flux-btn flux-dep" data-flux="Dépense" type="button">
-            <span class="flux-ico"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg></span>
-            <span class="flux-text"><b>Dépense</b><small>Charge, achat</small></span>
-          </button>
+          <p class="hero-sub">Déjà un compte ? <a class="js-login" href="app.html">Se connecter</a></p>
         </div>
 
-        <div id="recette-panel">
-          <div class="express hidden" id="express-box">
-            <div class="express-head"><b>Vente express</b><small>touchez un article pour l'ajouter</small></div>
-            <div class="express-list" id="express"></div>
-          </div>
-
-          <div class="field field-suggest">
-            <label for="r-lib">Produit ou service</label>
-            <input id="r-lib" type="text" placeholder="Écrivez ou choisissez : sac de riz, ciment, réparation..." autocomplete="off" autofocus>
-            <div id="sugg-produit" class="sugg hidden"></div>
-          </div>
-
-          <div class="row">
-            <div class="field field-qty">
-              <label for="r-qte">Quantité</label>
-              <div class="stepper">
-                <button id="q-minus" type="button" aria-label="Moins">−</button>
-                <input id="r-qte" type="number" min="0.01" step="any" value="1" inputmode="decimal">
-                <button id="q-plus" type="button" aria-label="Plus">+</button>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="mock mock-pos" id="pos">
+            <div class="mock-bar"><i></i><i></i><i></i><span>Caisse</span></div>
+            <div class="pos-body">
+              <div class="pos-items">
+                <button type="button" data-i="0"><b>Sac de riz 50 kg</b><span>22 500 FCFA</span></button>
+                <button type="button" data-i="1"><b>Huile 5 L</b><span>5 800 FCFA</span></button>
+                <button type="button" data-i="2"><b>Sucre 25 kg</b><span>16 000 FCFA</span></button>
               </div>
+              <ul class="pos-cart" id="posCart"></ul>
+              <div class="pos-pay" id="posPay"><span data-p="0">Espèces</span><span data-p="1">Wave</span><span data-p="2">Orange Money</span><span data-p="3">Crédit</span></div>
+              <div class="pos-total"><span>Total à payer</span><b id="posTotal">0 FCFA</b></div>
+              <button class="pos-go" id="posGo" type="button">Valider</button>
             </div>
-            <div class="field">
-              <label for="r-pu">Prix unitaire (FCFA)</label>
-              <input id="r-pu" type="number" min="0" step="1" inputmode="numeric" placeholder="2500">
-            </div>
-            <div class="field">
-              <label for="r-tot">Montant</label>
-              <input id="r-tot" class="amount-box" type="text" value="0 FCFA" readonly tabindex="-1">
-            </div>
+            <div class="pos-toast" id="posToast"><svg class="i"><use href="#i-check"/></svg>Vente enregistrée · reçu envoyé sur WhatsApp</div>
           </div>
-
-          <details class="margin-box">
-            <summary>Prix d'achat unitaire (facultatif, sert au calcul de la marge)</summary>
-            <input id="r-pa" type="number" min="0" step="1" inputmode="numeric" value="0">
-          </details>
-
-          <button id="add-line" class="btn-dashed" type="button">+ Ajouter un autre article à cette vente</button>
-
-          <div class="table-wrap lines-wrap">
-            <table>
-              <thead><tr><th>Article</th><th>Qté</th><th>Prix</th><th>Total</th><th></th></tr></thead>
-              <tbody id="lines">
-                <tr><td colspan="5" class="empty">Aucun article ajouté.</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <div class="float f-wave"><small>Solde Wave</small><b id="floatWave">1 240 000 FCFA</b></div>
+          <div class="float f-credit"><small>Crédits à recevoir</small><b>215 000 FCFA</b></div>
         </div>
-
-        <div id="depense-panel" class="hidden">
-          <div class="field">
-            <label for="dep-lib">Libellé de la dépense</label>
-            <input id="dep-lib" type="text" placeholder="Achat de stock, loyer boutique, facture Senelec..." autocomplete="off">
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="dep-montant">Montant payé (FCFA)</label>
-              <input id="dep-montant" class="amount-box amount-dep" type="number" min="1" step="1" inputmode="numeric" placeholder="0">
-            </div>
-            <div class="field">
-              <label for="dep-file">Justificatif (photo ou fichier)</label>
-              <input id="dep-file" type="file" accept="image/*,application/pdf" capture="environment">
-            </div>
-          </div>
-        </div>
-
-        <div class="field">
-          <label id="cat-title">Catégorie</label>
-          <div id="cat-chips" class="chips"><span class="muted">Chargement des catégories...</span></div>
-        </div>
-
-        <div class="sep" id="tiers-title">Client</div>
-        <div class="row">
-          <div class="field field-suggest">
-            <label for="tiers-nom" id="tiers-label">Nom du client</label>
-            <input id="tiers-nom" type="text" placeholder="Client comptoir" autocomplete="off">
-            <div id="sugg-tiers" class="sugg hidden"></div>
-          </div>
-          <div class="field" id="c-tel-box">
-            <label for="c-tel">Téléphone (WhatsApp)</label>
-            <input id="c-tel" type="tel" inputmode="tel" placeholder="77 000 00 00">
-          </div>
-        </div>
-        <details class="margin-box" id="more-details">
-          <summary>Adresse et note (facultatif)</summary>
-          <div class="field" id="c-adr-box">
-            <label for="c-adr">Adresse</label>
-            <input id="c-adr" type="text" placeholder="Quartier, ville" autocomplete="off">
-          </div>
-          <div class="field" id="note-box">
-            <label for="note">Note</label>
-            <input id="note" type="text" placeholder="Information complémentaire" autocomplete="off">
-          </div>
-        </details>
       </div>
-
-      <aside class="panel side">
-        <div class="sep first" id="mode-title">Règlement</div>
-        <div class="modes" id="modes">
-          <button class="mode active" data-m="espece" type="button"><span class="lg"></span><span class="mode-name">Espèces</span></button>
-          <button class="mode" data-m="wave" type="button"><span class="lg"></span><span class="mode-name">Wave</span></button>
-          <button class="mode" data-m="orange" type="button"><span class="lg"></span><span class="mode-name">Orange Money</span></button>
-          <button class="mode" data-m="credit" id="m-credit" type="button"><span class="lg"></span><span class="mode-name">Crédit</span></button>
-        </div>
-
-        <div class="field">
-          <label for="compte">Compte de trésorerie</label>
-          <select id="compte"><option value="">Chargement...</option></select>
-        </div>
-
-        <div id="credit-info" class="notice hidden">Vente à crédit : le nom du client est obligatoire. Le montant est enregistré en créance.</div>
-
-        <div class="pay-bar">
-        <div class="total-bar">
-          <span>Total à payer</span>
-          <strong id="total">0 FCFA</strong>
-        </div>
-
-        <div class="go">
-          <button id="validate" class="btn-go btn-go-ok" type="button" title="Raccourci : Ctrl + Entrée">
-            <svg viewBox="0 0 24 24" class="ico"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="validate-label">Valider</span>
-          </button>
-          <button id="validate-receipt" class="btn-go btn-go-receipt" type="button">
-            <svg viewBox="0 0 24 24" class="ico"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span id="receipt-label">Valider + reçu</span>
-          </button>
-        </div>
-        </div>
-
-        <div class="sep">Dernière opération</div>
-        <div id="last-operation" class="last-op muted">Aucune opération enregistrée.</div>
-        <button id="print-last" class="btn btn-light btn-block" type="button" disabled>Revoir le reçu</button>
-      </aside>
     </section>
 
-    <section class="panel history-panel">
-      <div class="panel-heading">
-        <h2>Historique récent</h2>
-        <div class="h-tools">
-          <div class="h-filters">
-            <button class="hf active" data-f="all" type="button">Tout</button>
-            <button class="hf" data-f="recette" type="button">Recettes</button>
-            <button class="hf" data-f="depense" type="button">Dépenses</button>
-          </div>
-          <input id="h-search" type="search" placeholder="Rechercher...">
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Date</th><th>Libellé</th><th>Type</th><th>Paiement</th><th class="r">Montant</th><th></th></tr>
-          </thead>
-          <tbody id="history">
-            <tr><td colspan="6" class="empty">Chargement...</td></tr>
-          </tbody>
-        </table>
+    <!-- ========== BANDEAU : CE QUE GESTI-LOCAL REMPLACE ========== -->
+    <section class="strip" aria-label="Ce que Gesti-Local remplace et ce avec quoi elle fonctionne">
+      <div class="wrap strip-in">
+        <p class="strip-title">Vous gardez vos habitudes. Vous remplacez seulement le cahier.</p>
+        <ul class="strip-list">
+          <li class="s-old">Cahier</li>
+          <li class="s-old">Stylo</li>
+          <li class="s-old">Calculatrice</li>
+          <li class="s-old">Carnet de reçus</li>
+          <li class="s-sep" aria-hidden="true"></li>
+          <li class="s-new"><img src="images/logo_wave.png" alt="" width="26" height="26">Wave</li>
+          <li class="s-new"><img src="images/logo_orange_money_1.png" alt="" width="26" height="26">Orange Money</li>
+          <li class="s-new">Espèces</li>
+          <li class="s-new">WhatsApp</li>
+          <li class="s-new">Excel</li>
+        </ul>
       </div>
     </section>
+
+    <!-- ========== LE PROBLÈME ========== -->
+    <section class="section" id="probleme">
+      <div class="wrap">
+        <p class="label reveal">Le problème</p>
+        <h2 class="big reveal"><span class="dark">Vous travaillez dur. Votre argent mérite mieux qu'un cahier.</span> <span class="soft">Beaucoup de commerçants vendent toute la journée et, le soir, ne savent toujours pas ce qu'il leur reste vraiment. Le problème n'est pas votre travail : ce sont les outils.</span></h2>
+
+        <div class="cols4">
+          <article class="col reveal"><span class="ci"><svg class="i"><use href="#i-doc"/></svg></span><p><b>Le cahier qui se trompe.</b> Ratures, pages perdues, additions fausses. À la fin du mois, vous cherchez où est passé l'argent.</p></article>
+          <article class="col reveal"><span class="ci"><svg class="i"><use href="#i-box"/></svg></span><p><b>Le stock qui surprend.</b> Vous découvrez la rupture quand le client est déjà devant vous. La vente est perdue.</p></article>
+          <article class="col reveal"><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span><p><b>La marge qu'on devine.</b> Vous vendez beaucoup, mais combien gagnez-vous vraiment sur chaque produit ?</p></article>
+          <article class="col reveal"><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span><p><b>Le crédit oublié.</b> Qui vous doit combien ? Le cahier s'efface. Les clients, parfois, aussi.</p></article>
+        </div>
       </div>
-      </section>
+    </section>
 
-      <section id="page-transactions" class="page hidden">
-        <div class="page-head">
-          <div><h1>Transactions</h1><p class="muted" id="tx-count"></p></div>
-          <button id="tx-export" class="btn btn-light" type="button">Exporter en Excel (CSV)</button>
-        </div>
-        <div class="panel filters">
-          <div class="field"><label for="tx-preset">Période</label>
-            <select id="tx-preset">
-              <option value="today">Aujourd'hui</option><option value="week">7 derniers jours</option>
-              <option value="month" selected>Ce mois</option><option value="lastmonth">Mois dernier</option>
-              <option value="year">Cette année</option><option value="all">Tout</option><option value="custom">Dates précises</option>
-            </select></div>
-          <div id="tx-custom" class="field hidden"><label>Du / au</label><span class="dates"><input type="date" id="tx-from"> <input type="date" id="tx-to"></span></div>
-          <div class="field"><label for="tx-flow">Type</label>
-            <select id="tx-flow"><option value="">Recettes et dépenses</option><option value="recette">Recettes</option><option value="depense">Dépenses</option></select></div>
-          <div class="field"><label for="tx-payment">Paiement</label>
-            <select id="tx-payment"><option value="">Tous</option><option value="especes">Espèces</option><option value="wave">Wave</option>
-              <option value="orange_money">Orange Money</option><option value="credit">Crédit</option><option value="banque">Banque</option></select></div>
-          <div class="field"><label for="tx-account">Compte</label><select id="tx-account"><option value="">Tous les comptes</option></select></div>
-          <div class="field"><label for="tx-status">Statut</label>
-            <select id="tx-status"><option value="valide">Valides</option><option value="annule">Annulées</option><option value="all">Toutes</option></select></div>
-          <div class="field grow-2"><label for="tx-search">Recherche</label><input id="tx-search" type="search" placeholder="Libellé, produit..."></div>
-        </div>
-        <div class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Date</th><th class="hide-sm">N°</th><th>Libellé</th><th class="hide-sm">Type</th><th>Paiement</th>
-                <th class="hide-md">Compte</th><th class="hide-md">Catégorie</th><th class="hide-md">Tiers</th><th class="r">Montant</th><th></th></tr></thead>
-              <tbody id="tx-body"><tr><td colspan="10" class="empty">Chargement...</td></tr></tbody>
-            </table>
-          </div>
-          <div class="pager"><button id="tx-prev" class="btn btn-light" type="button">Précédent</button><button id="tx-next" class="btn btn-light" type="button">Suivant</button></div>
-        </div>
-      </section>
+    <!-- ========== MODULES ========== -->
+    <section class="section section-soft" id="modules">
+      <div class="wrap">
+        <p class="label reveal">Solutions</p>
+        <h2 class="big reveal"><span class="dark">Une solution pour chaque moment de votre journée.</span> <span class="soft">De la première vente du matin à la clôture du soir, Gesti-Local suit tout. Vous n'avez plus rien à noter.</span></h2>
 
-      <section id="page-tresorerie" class="page hidden">
-        <div class="page-head"><div><h1>Trésorerie</h1><p class="muted">Où se trouve votre argent, compte par compte.</p></div></div>
-        <div class="accounts" id="treasury-cards"></div>
-        <div class="panel">
-          <h2 id="treasury-title">Mouvements</h2>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Date</th><th>Libellé</th><th class="hide-sm">Catégorie</th><th class="hide-sm">Tiers</th><th class="r">Montant</th></tr></thead>
-              <tbody id="treasury-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+        <div class="bento">
+          <article class="card card-wide reveal">
+            <a class="expand" href="#f-caisse" aria-label="Voir la vente express"><svg class="i"><use href="#i-expand"/></svg></a>
+            <h3>Vendez en quelques secondes, même quand la boutique est pleine</h3>
+            <div class="mini mini-pos">
+              <div class="chips"><span>Sac de riz</span><span>Huile 5 L</span><span class="on">Sucre 25 kg</span><span>Lait</span><span>Savon</span></div>
+              <div class="line"><span>Sucre en poudre 25 kg × 2</span><b>32 000 FCFA</b></div>
+              <div class="line"><span>Huile 5 L × 1</span><b>5 800 FCFA</b></div>
+              <div class="mini-total"><span>Total à payer</span><b>37 800 FCFA</b></div>
+            </div>
+          </article>
 
-      <section id="page-creances" class="page hidden">
-        <div class="page-head"><div><h1>Crédits clients</h1><p class="muted">Ce que vos clients vous doivent, et les paiements reçus.</p></div></div>
-        <div class="stats" id="credits-cards"></div>
-        <div class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Client</th><th class="hide-sm">Téléphone</th><th class="r">Reste à payer</th><th></th></tr></thead>
-              <tbody id="credits-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+          <article class="card reveal">
+            <a class="expand" href="#f-tresorerie" aria-label="Voir les soldes"><svg class="i"><use href="#i-expand"/></svg></a>
+            <h3>Votre argent, compte par compte</h3>
+            <ul class="mini mini-accounts">
+              <li><span class="dotc c-cash"></span>Caisse espèces<b data-count="385500" data-suffix=" FCFA">385 500 FCFA</b></li>
+              <li><span class="dotc c-wave"></span>Wave<b data-count="1240000" data-suffix=" FCFA">1 240 000 FCFA</b></li>
+              <li><span class="dotc c-om"></span>Orange Money<b data-count="520000" data-suffix=" FCFA">520 000 FCFA</b></li>
+              <li><span class="dotc c-credit"></span>Crédits à recevoir<b data-count="215000" data-suffix=" FCFA">215 000 FCFA</b></li>
+            </ul>
+          </article>
 
-      <section id="page-produits" class="page hidden">
-        <div class="page-head"><div><h1>Produits et services</h1><p class="muted" id="products-count"></p></div>
-          <button id="products-add" class="btn btn-primary" type="button">+ Nouveau produit</button></div>
-        <div class="panel">
-          <div class="field"><input id="products-search" type="search" placeholder="Rechercher un produit..."></div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Désignation</th><th class="hide-sm">Type</th><th class="r hide-sm">Prix d'achat</th><th class="r">Prix de vente</th><th class="r hide-sm">Marge</th><th class="r">Stock</th><th></th></tr></thead>
-              <tbody id="products-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+          <article class="card reveal">
+            <a class="expand" href="#f-credits" aria-label="Voir les crédits"><svg class="i"><use href="#i-expand"/></svg></a>
+            <h3>Plus un seul crédit oublié</h3>
+            <ul class="mini mini-credits">
+              <li><span><u class="sk" style="width:112px"></u></span><b>85 000</b><em>Relancer</em></li>
+              <li><span><u class="sk" style="width:86px"></u></span><b>62 500</b><em>Relancer</em></li>
+              <li><span><u class="sk" style="width:128px"></u></span><b>40 000</b><em>Relancer</em></li>
+            </ul>
+          </article>
 
-      <section id="page-tiers" class="page hidden">
-        <div class="page-head"><div><h1>Clients et fournisseurs</h1><p class="muted" id="parties-count"></p></div>
-          <button id="parties-add" class="btn btn-primary" type="button">+ Nouvelle fiche</button></div>
-        <div class="panel">
-          <div class="toolbar">
-            <div class="field grow-2"><input id="parties-search" type="search" placeholder="Rechercher un nom ou un numéro..."></div>
-            <div class="field"><select id="parties-filter"><option value="all">Tous</option><option value="client">Clients</option><option value="fournisseur">Fournisseurs</option></select></div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Nom</th><th class="hide-sm">Type</th><th>Contact</th><th class="r">Crédit dû</th><th></th></tr></thead>
-              <tbody id="parties-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+          <article class="card reveal">
+            <a class="expand" href="#f-recus" aria-label="Voir les reçus"><svg class="i"><use href="#i-expand"/></svg></a>
+            <h3>Un reçu propre, envoyé en un clic</h3>
+            <div class="mini mini-receipt">
+              <div class="paper"><b>REÇU</b><i></i><i></i><i class="short"></i><div class="paper-total"><span>NET À PAYER</span><b>37 800</b></div></div>
+              <span class="wa-pill"><svg class="i"><use href="#i-chat"/></svg>Envoyer sur WhatsApp</span>
+            </div>
+          </article>
 
-      <section id="page-categories" class="page hidden">
-        <div class="page-head"><div><h1>Catégories comptables</h1><p class="muted">Elles classent vos recettes et vos dépenses dans les rapports.</p></div></div>
-        <div class="grid-2 equal">
-          <div class="panel"><div class="panel-heading"><h2>Recettes</h2><button class="mini" data-add-cat="recette" type="button">+ Ajouter</button></div><ul class="cat-list" id="cat-list-recette"></ul></div>
-          <div class="panel"><div class="panel-heading"><h2>Dépenses</h2><button class="mini" data-add-cat="depense" type="button">+ Ajouter</button></div><ul class="cat-list" id="cat-list-depense"></ul></div>
+          <article class="card reveal">
+            <a class="expand" href="#f-tableau" aria-label="Voir le tableau de bord"><svg class="i"><use href="#i-expand"/></svg></a>
+            <h3>Sachez où vous en êtes : jour, mois, année</h3>
+            <div class="mini mini-chart" data-bars>
+              <div class="bars">
+                <span style="--h:38%"></span><span style="--h:52%"></span><span style="--h:44%"></span><span style="--h:66%"></span><span style="--h:58%"></span><span style="--h:80%"></span><span style="--h:72%"></span><span style="--h:94%"></span>
+              </div>
+              <div class="kpis"><div><small>Recettes</small><b>6 843 000</b></div><div><small>Marge brute</small><b>1 231 800</b></div><div><small>Panier moyen</small><b>21 933</b></div></div>
+            </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="page-equipe" class="page hidden">
-        <div class="page-head"><div><h1>Équipe</h1><p class="muted">Invitez vos gérants et vos caissiers. Chacun a son propre compte et son propre mot de passe.</p></div></div>
-        <div class="panel invite-panel">
-          <h2>Inviter une personne</h2>
-          <p class="muted small">Choisissez son rôle et créez un code. Donnez-lui ce code : elle crée son compte avec son e-mail ou son numéro de téléphone, puis saisit le code pour rejoindre votre boutique. Le code est valable 7 jours et ne sert qu'une fois.</p>
-          <div class="toolbar">
-            <div class="field grow-2"><label for="team-role">Rôle</label>
-              <select id="team-role">
-                <option value="cashier">Caissier : vend et enregistre les dépenses</option>
-                <option value="manager">Gérant : voit les rapports et gère les fiches</option>
-              </select></div>
-            <div class="field"><label>&nbsp;</label><button id="team-invite" class="btn btn-primary" type="button">Créer un code d'invitation</button></div>
+    <!-- ========== FONCTIONS EN DÉTAIL ========== -->
+    <section class="section" id="fonctions">
+      <div class="wrap">
+        <p class="label reveal">Fonctionnalités</p>
+        <h2 class="big reveal"><span class="dark">Tout ce que fait Gesti-Local.</span> <span class="soft">Choisissez une fonction pour voir comment elle vous simplifie la vie.</span></h2>
+
+        <div class="tabs reveal">
+          <div class="tab-list" role="tablist" aria-label="Fonctionnalités">
+            <button role="tab" type="button" data-tab="f-caisse" aria-selected="true"><svg class="i"><use href="#i-bolt"/></svg>Vente express</button>
+            <button role="tab" type="button" data-tab="f-depenses"><svg class="i"><use href="#i-swap"/></svg>Dépenses</button>
+            <button role="tab" type="button" data-tab="f-tresorerie"><svg class="i"><use href="#i-wallet"/></svg>Soldes</button>
+            <button role="tab" type="button" data-tab="f-credits"><svg class="i"><use href="#i-clock"/></svg>Crédits</button>
+            <button role="tab" type="button" data-tab="f-recus"><svg class="i"><use href="#i-receipt"/></svg>Reçus</button>
+            <button role="tab" type="button" data-tab="f-tableau"><svg class="i"><use href="#i-chart"/></svg>Tableau de bord</button>
+            <button role="tab" type="button" data-tab="f-stock"><svg class="i"><use href="#i-box"/></svg>Stock</button>
+            <button role="tab" type="button" data-tab="f-equipe"><svg class="i"><use href="#i-team"/></svg>Équipe</button>
           </div>
-          <div id="team-code-box" class="code-box hidden"></div>
+
+          <div class="tab-panels">
+            <article class="panel" id="f-caisse" role="tabpanel">
+              <div class="panel-text">
+                <h3>Vendez vite, sans réfléchir</h3>
+                <p>Vos produits les plus vendus s'affichent en grands boutons. Vous touchez, vous choisissez le paiement, vous validez : la vente est enregistrée, le total est juste, le stock suit.</p>
+                <ul class="ticks"><li>Plusieurs articles dans la même vente</li><li>Vos propres prix, modifiables à tout moment</li><li>Espèces, Wave, Orange Money ou crédit en un geste</li><li>Un bouton « Valider » toujours sous le pouce sur téléphone</li></ul>
+                <a class="link" href="app.html#inscription">Essayer la caisse <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui">
+                <div class="ui-title">Vente en cours</div>
+                <div class="ui-chips"><span>Espèces</span><span class="on">Wave</span><span>Orange Money</span><span>Crédit</span></div>
+                <div class="ui-row"><span>Sac de riz parfumé 50 kg × 2</span><b>45 000</b></div>
+                <div class="ui-row"><span>Bidon d'huile 5 L × 3</span><b>17 400</b></div>
+                <div class="ui-row"><span>Livraison</span><b>2 000</b></div>
+                <div class="ui-total"><span>Total à payer</span><b>64 400 FCFA</b></div>
+                <div class="ui-actions"><span class="ui-btn ok">Valider</span><span class="ui-btn alt">Valider + reçu</span></div>
+              </div></div>
+            </article>
+
+            <article class="panel" id="f-depenses" role="tabpanel" hidden>
+              <div class="panel-text">
+                <h3>Chaque dépense classée, avec sa preuve</h3>
+                <p>Loyer, électricité, achats de stock, transport : vous enregistrez la dépense, vous choisissez sa catégorie et vous joignez la photo de la facture. Ensuite, vous savez où part l'argent.</p>
+                <ul class="ticks"><li>24 catégories comptables prêtes à l'emploi</li><li>Vos propres catégories, ajoutées en quelques secondes</li><li>Photo ou fichier du justificatif joint à la dépense</li><li>Fournisseur enregistré, retrouvé en une recherche</li></ul>
+                <a class="link" href="app.html#inscription">Enregistrer une dépense <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui">
+                <div class="ui-title">Nouvelle dépense</div>
+                <div class="ui-field"><small>Libellé</small><b>Facture d'électricité</b></div>
+                <div class="ui-field"><small>Montant payé</small><b>45 000 FCFA</b></div>
+                <div class="ui-chips ui-wrap"><span>Loyer</span><span class="on">Électricité</span><span>Eau</span><span>Transport</span><span>Achats de stock</span></div>
+                <div class="ui-proof"><svg class="i"><use href="#i-doc"/></svg><span>facture-novembre.jpg</span><em>Joint</em></div>
+                <div class="ui-actions"><span class="ui-btn ok">Valider la dépense</span></div>
+              </div></div>
+            </article>
+
+            <article class="panel" id="f-tresorerie" role="tabpanel" hidden>
+              <div class="panel-text">
+                <h3>Combien dans la caisse ? Sur Wave ? Sur Orange Money ?</h3>
+                <p>Chaque vente et chaque dépense met à jour le compte concerné. Vous voyez l'argent disponible, séparé de ce que vos clients vous doivent, et les derniers mouvements de chaque compte.</p>
+                <ul class="ticks"><li>Soldes mis à jour automatiquement</li><li>Mouvements de chaque compte, ligne par ligne</li><li>Compte bancaire inclus si vous en avez un</li><li>Gesti-Local enregistre : elle ne remplace pas vos applications de paiement</li></ul>
+                <a class="link" href="app.html#inscription">Voir mes comptes <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui">
+                <div class="ui-title">Argent disponible</div>
+                <div class="ui-big">2 145 500 <small>FCFA</small></div>
+                <ul class="ui-list">
+                  <li><span class="dotc c-cash"></span>Caisse espèces<b>385 500</b></li>
+                  <li><span class="dotc c-wave"></span>Wave<b>1 240 000</b></li>
+                  <li><span class="dotc c-om"></span>Orange Money<b>520 000</b></li>
+                  <li><span class="dotc c-bank"></span>Compte bancaire<b>0</b></li>
+                </ul>
+              </div></div>
+            </article>
+
+            <article class="panel" id="f-credits" role="tabpanel" hidden>
+              <div class="panel-text">
+                <h3>Plus un seul crédit oublié</h3>
+                <p>Chaque client qui achète à crédit a sa fiche : nom, téléphone, adresse, tout ce qu'il doit et tout ce qu'il a déjà payé. Quand il paie, vous encaissez en un clic. Quand il oublie, vous le relancez sur WhatsApp.</p>
+                <ul class="ticks"><li>La liste de ceux qui vous doivent, du plus gros au plus petit</li><li>L'historique de chaque crédit et de chaque paiement</li><li>Reçu automatique pour chaque paiement reçu</li><li>Relance WhatsApp prête à envoyer</li></ul>
+                <a class="link" href="app.html#inscription">Suivre mes crédits <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui">
+                <div class="ui-title">Crédits clients <em>Total 215 000 FCFA</em></div>
+                <ul class="ui-list ui-credits">
+                  <li><span><u class="sk" style="width:128px"></u><u class="sk sk-s" style="width:84px"></u></span><b>85 000</b><i>Encaisser</i></li>
+                  <li><span><u class="sk" style="width:98px"></u><u class="sk sk-s" style="width:84px"></u></span><b>62 500</b><i>Encaisser</i></li>
+                  <li><span><u class="sk" style="width:116px"></u><u class="sk sk-s" style="width:84px"></u></span><b>40 000</b><i>Encaisser</i></li>
+                  <li><span><u class="sk" style="width:104px"></u><u class="sk sk-s" style="width:84px"></u></span><b>27 500</b><i>Encaisser</i></li>
+                </ul>
+              </div></div>
+            </article>
+
+            <article class="panel" id="f-recus" role="tabpanel" hidden>
+              <div class="panel-text">
+                <h3>Des reçus et des factures qui font sérieux</h3>
+                <p>Votre nom, votre adresse et vos coordonnées apparaissent sur chaque document. Choisissez une facture A4 ou un petit ticket 80 mm, puis imprimez, téléchargez en PDF ou envoyez au client.</p>
+                <ul class="ticks"><li>Facture A4 ou ticket de caisse 80 mm</li><li>Numérotation automatique des reçus</li><li>Sur téléphone : envoi direct sur WhatsApp</li><li>Sur ordinateur : lien sécurisé vers le reçu, valable 30 jours</li></ul>
+                <a class="link" href="app.html#inscription">Créer mes reçus <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui ui-paper">
+                <div class="paper-head"><b>REÇU</b><span>N° FAC-2026-00141</span></div>
+                <div class="paper-row"><span>Sac de riz parfumé 50 kg</span><span>2</span><b>45 000</b></div>
+                <div class="paper-row"><span>Bidon d'huile 5 L</span><span>3</span><b>17 400</b></div>
+                <div class="paper-total"><span>NET À PAYER</span><b>62 400 FCFA</b></div>
+                <div class="ui-actions"><span class="ui-btn alt">PDF</span><span class="ui-btn wa"><svg class="i"><use href="#i-chat"/></svg>WhatsApp</span></div>
+              </div></div>
+            </article>
+
+            <article class="panel" id="f-tableau" role="tabpanel" hidden>
+              <div class="panel-text">
+                <h3>Votre tableau de bord, sans rien calculer</h3>
+                <p>Jour, semaine, mois ou année : vos recettes, vos dépenses, votre marge et votre panier moyen s'affichent avec des graphiques clairs, et la comparaison avec la période précédente.</p>
+                <ul class="ticks"><li>Recettes, dépenses, solde et marge brute</li><li>Produits les plus vendus</li><li>Répartition par mode de paiement et par catégorie</li><li>Export de vos opérations vers Excel</li></ul>
+                <a class="link" href="app.html#inscription">Voir mon tableau de bord <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui" data-bars>
+                <div class="ui-title">Ce mois <em class="up">+15 % vs mois dernier</em></div>
+                <div class="bars bars-lg"><span style="--h:36%"></span><span style="--h:48%"></span><span style="--h:42%"></span><span style="--h:60%"></span><span style="--h:54%"></span><span style="--h:72%"></span><span style="--h:66%"></span><span style="--h:84%"></span><span style="--h:78%"></span><span style="--h:96%"></span></div>
+                <div class="ui-kpis"><div><small>Recettes</small><b>6 843 000</b></div><div><small>Dépenses</small><b>1 482 000</b></div><div><small>Marge</small><b>1 231 800</b></div></div>
+              </div></div>
+            </article>
+
+            <article class="panel" id="f-stock" role="tabpanel" hidden>
+              <div class="panel-text">
+                <h3>Connaissez votre marge, évitez la rupture</h3>
+                <p>Pour chaque produit, vous renseignez le prix d'achat et le prix de vente : Gesti-Local calcule la marge. Si vous suivez le stock, elle vous prévient avant qu'il ne s'épuise.</p>
+                <ul class="ticks"><li>Marge calculée pour chaque produit</li><li>Alerte quand le stock descend sous votre seuil</li><li>Produits et services, avec vos propres prix</li><li>Nouveau produit ajouté directement en vendant</li></ul>
+                <a class="link" href="app.html#inscription">Ajouter mes produits <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui">
+                <div class="ui-title">Produits et services</div>
+                <ul class="ui-list ui-stock">
+                  <li><span>Sac de riz 50 kg<small>Marge 3 500 FCFA · 15 %</small></span><b class="ok">24 en stock</b></li>
+                  <li><span>Huile 5 L<small>Marge 900 FCFA · 16 %</small></span><b class="warn">4 en stock</b></li>
+                  <li><span>Sucre 25 kg<small>Marge 2 000 FCFA · 13 %</small></span><b class="ok">18 en stock</b></li>
+                  <li><span>Livraison<small>Service</small></span><b class="muted">Sans stock</b></li>
+                </ul>
+              </div></div>
+            </article>
+
+            <article class="panel" id="f-equipe" role="tabpanel" hidden>
+              <div class="panel-text">
+                <h3>Chacun son compte, chacun son rôle</h3>
+                <p>Invitez votre gérant ou votre caissier avec un simple code, envoyé sur WhatsApp. Chacun crée son propre compte avec son e-mail ou son numéro de téléphone. Vous gardez la main sur les paramètres.</p>
+                <ul class="ticks"><li>Gérant, caissier : des droits différents</li><li>Code d'invitation à usage unique, valable 7 jours</li><li>Compte par numéro de téléphone, sans e-mail</li><li>Toute annulation est tracée avec son motif</li></ul>
+                <a class="link" href="app.html#inscription">Inviter mon équipe <svg class="i"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="panel-visual"><div class="ui">
+                <div class="ui-title">Équipe</div>
+                <ul class="ui-list ui-team">
+                  <li><span>Vous<small>Propriétaire</small></span><b class="role r-owner">Propriétaire</b></li>
+                  <li><span><u class="sk" style="width:120px"></u><small>Connexion par téléphone</small></span><b class="role">Caissier</b></li>
+                  <li><span><u class="sk" style="width:136px"></u><small>Connexion par e-mail</small></span><b class="role">Gérant</b></li>
+                </ul>
+                <div class="ui-code"><small>Code d'invitation</small><b>7K2F-9QXM-4D8P</b><span>Envoyer sur WhatsApp</span></div>
+              </div></div>
+            </article>
+          </div>
         </div>
-        <div class="grid-2 equal">
-          <div class="panel"><h2>Membres</h2>
-            <div class="table-wrap"><table>
-              <thead><tr><th>Personne</th><th>Rôle</th><th class="hide-sm">Depuis</th><th></th></tr></thead>
-              <tbody id="team-members"></tbody>
-            </table></div></div>
-          <div class="panel"><h2>Invitations en attente</h2>
-            <div class="table-wrap"><table>
-              <thead><tr><th>Code</th><th>Rôle</th><th class="hide-sm">Expire</th><th></th></tr></thead>
-              <tbody id="team-invitations"></tbody>
-            </table></div></div>
+      </div>
+    </section>
+
+    <!-- ========== CHIFFRES ========== -->
+    <section class="section section-soft" id="chiffres">
+      <div class="wrap">
+        <p class="label label-center reveal">En chiffres</p>
+        <h2 class="big center-text reveal"><span class="dark">Pensé pour aller vite,</span><br><span class="soft">sur le téléphone que vous avez déjà.</span></h2>
+        <div class="stats reveal">
+          <div class="stat"><b><span data-count="24">24</span></b><p>catégories comptables prêtes à l'emploi, que vous pouvez modifier</p></div>
+          <div class="stat"><b><span data-count="5">5</span></b><p>comptes créés pour vous : caisse, Wave, Orange Money, crédits et banque</p></div>
+          <div class="stat"><b><span data-count="30">30</span><small> s</small></b><p>pour la mise à jour automatique des soldes de vos comptes</p></div>
+          <div class="stat"><b><span data-count="2">2</span></b><p>formats de reçu : facture A4 et ticket de caisse 80 mm</p></div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+
+    <!-- ========== SE CONNECTE À VOTRE FAÇON ========== -->
+    <section class="section section-night" id="integrations">
+      <div class="wrap">
+        <p class="label label-light reveal">Intégrations</p>
+        <h2 class="big reveal"><span class="light">Gesti-Local s'adapte à votre façon de travailler.</span> <span class="dim">Vos moyens de paiement, vos documents, votre équipe et votre téléphone : tout se retrouve au même endroit.</span></h2>
+
+        <div class="hub reveal">
+          <svg class="hub-lines" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path d="M450 190 C 330 190, 300 70, 170 70"/>
+            <path d="M450 190 C 330 190, 300 190, 170 190"/>
+            <path d="M450 190 C 330 190, 300 310, 170 310"/>
+            <path d="M450 190 C 570 190, 600 70, 730 70"/>
+            <path d="M450 190 C 570 190, 600 190, 730 190"/>
+            <path d="M450 190 C 570 190, 600 310, 730 310"/>
+          </svg>
+          <div class="hub-node hub-core"><img src="images/GESTI-LOCAL_logo.png" alt="Gesti-Local" width="150" height="38"></div>
+          <div class="hub-node n1"><img src="images/logo_wave.png" alt="" width="26" height="26">Wave</div>
+          <div class="hub-node n2"><img src="images/logo_orange_money_1.png" alt="" width="26" height="26">Orange Money</div>
+          <div class="hub-node n3"><svg class="i"><use href="#i-wallet"/></svg>Espèces</div>
+          <div class="hub-node n4"><svg class="i"><use href="#i-chat"/></svg>WhatsApp</div>
+          <div class="hub-node n5"><svg class="i"><use href="#i-download"/></svg>PDF et Excel</div>
+          <div class="hub-node n6"><svg class="i"><use href="#i-team"/></svg>Votre équipe</div>
+        </div>
+
+        <div class="dark-cols">
+          <article class="reveal"><svg class="i"><use href="#i-shield"/></svg><p><b>Votre boutique est isolée.</b> Vous ne voyez que vos données. Personne d'autre n'a accès à vos ventes, vos clients ou vos comptes.</p></article>
+          <article class="reveal"><svg class="i"><use href="#i-clock"/></svg><p><b>Rien ne disparaît en cachette.</b> Une opération annulée reste visible, avec son motif. Vous gardez la trace de tout.</p></article>
+          <article class="reveal"><svg class="i"><use href="#i-download"/></svg><p><b>Vos chiffres ne sont jamais prisonniers.</b> Exportez vos opérations vers Excel quand vous le voulez.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== LA DEVISE ========== -->
+    <section class="section quote" id="devise">
+      <div class="wrap wrap-narrow center-text reveal">
+        <p class="quote-mark" aria-hidden="true">“</p>
+        <blockquote>Digital bu leer, liggéey bu yomb.</blockquote>
+        <p class="quote-trans">Un numérique clair, un travail simplifié.</p>
+        <p class="quote-by"><b>La devise de Gesti-Local</b> · Thiès, Sénégal</p>
+      </div>
+    </section>
+
+    <!-- ========== DÉMARRER ========== -->
+    <section class="section section-soft" id="demarrer">
+      <div class="wrap">
+        <p class="label reveal">Démarrer</p>
+        <h2 class="big reveal"><span class="dark">Choisissez votre façon de démarrer.</span> <span class="soft">Que vous soyez seul derrière le comptoir ou à la tête d'une équipe, vous êtes opérationnel dès aujourd'hui.</span></h2>
+        <div class="start-grid">
+          <article class="start reveal">
+            <span class="si"><svg class="i"><use href="#i-bolt"/></svg></span>
+            <h3>Je démarre seul</h3>
+            <p>Créez votre compte avec votre e-mail ou votre numéro de téléphone, ajoutez le nom de votre commerce et vendez. Vos produits s'enregistrent au fil des ventes.</p>
+            <a class="link" href="app.html#inscription">Créer mon compte <svg class="i"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="start reveal">
+            <span class="si"><svg class="i"><use href="#i-team"/></svg></span>
+            <h3>J'ai une équipe</h3>
+            <p>Invitez vos gérants et vos caissiers avec un code. Chacun a son compte, son mot de passe et son rôle. Vous suivez qui a fait quoi.</p>
+            <a class="link" href="#f-equipe">Voir la gestion d'équipe <svg class="i"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="start reveal">
+            <span class="si"><svg class="i"><use href="#i-chat"/></svg></span>
+            <h3>Je veux être accompagné</h3>
+            <p>Prise en main avec vous, formation de votre équipe et support de proximité par WhatsApp. Vous n'êtes jamais seul devant l'écran.</p>
+            <a class="link" href="https://wa.me/221777610567?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20accompagn%C3%A9%20pour%20d%C3%A9marrer%20avec%20Gesti-Local." target="_blank" rel="noopener">Écrire sur WhatsApp <svg class="i"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BIENTÔT ========== -->
+    <section class="section" id="bientot">
+      <div class="wrap">
+        <p class="label reveal">Bientôt</p>
+        <h2 class="big reveal"><span class="dark">Ce qui arrive très bientôt.</span> <span class="soft">Fini le tampon, le carnet à souche et la calculatrice : voici les prochaines fonctions de Gesti-Local.</span></h2>
+        <div class="soon-grid">
+          <article class="soon reveal"><span class="tag">Bientôt</span><svg class="i"><use href="#i-doc"/></svg><h3>Devis</h3><p>Créez un devis en quelques touches, sans bloquer votre stock. Envoyez-le sur WhatsApp, puis transformez-le en facture en un clic quand le client revient payer.</p></article>
+          <article class="soon reveal"><span class="tag">Bientôt</span><svg class="i"><use href="#i-pen"/></svg><h3>Signature et cachet automatiques</h3><p>Téléversez votre signature une fois. Elle s'ajoute, avec le cachet de votre entreprise, sur vos devis et vos factures complètes.</p></article>
+          <article class="soon reveal"><span class="tag">Bientôt</span><svg class="i"><use href="#i-qr"/></svg><h3>Ticket de caisse avec QR code</h3><p>Un reçu compact avec un QR code que le client scanne pour vérifier que la vente est authentique.</p></article>
+          <article class="soon reveal"><span class="tag">Bientôt</span><svg class="i"><use href="#i-calc"/></svg><h3>Calculatrice intégrée</h3><p>Une calculatrice accessible en un clic depuis n'importe quel écran, pour répondre tout de suite aux demandes de prix.</p></article>
+          <article class="soon reveal"><span class="tag">Bientôt</span><svg class="i"><use href="#i-truck"/></svg><h3>Bons de livraison et reçus d'acompte</h3><p>Un reçu officiel quand un client verse une avance, et un bon de livraison signé et cacheté, à partager sur WhatsApp.</p></article>
+          <article class="soon reveal"><span class="tag">Bientôt</span><svg class="i"><use href="#i-team"/></svg><h3>Qui a fait quoi</h3><p>Pour chaque devis, vente, encaissement ou modification de stock, sachez quel membre de l'équipe l'a faite.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TARIFS ========== -->
+    <section class="section section-soft" id="tarifs">
+      <div class="wrap">
+        <p class="label reveal">Tarifs</p>
+        <h2 class="big reveal"><span class="dark">Des prix justes.</span> <span class="soft">Pas de frais cachés, pas de matériel à acheter. Un abonnement simple, adapté aux commerçants d'ici.</span></h2>
+        <div class="price-grid">
+          <article class="price reveal">
+            <h3>Licence Excel</h3>
+            <p class="amount">100 000 <small>FCFA</small></p>
+            <p class="per">paiement unique</p>
+            <ul class="ticks"><li>Votre fichier Excel automatisé</li><li>Prêt à l'emploi, adapté à votre commerce</li><li>Sans abonnement</li></ul>
+            <a class="btn btn-outline" href="#contact">Me renseigner</a>
+          </article>
+          <article class="price price-main reveal">
+            <span class="badge">Cahier numérique</span>
+            <h3>Abonnement</h3>
+            <p class="amount">7 000 <small>FCFA / mois</small></p>
+            <p class="per">par utilisateur</p>
+            <ul class="ticks"><li>Caisse, dépenses, crédits, comptes, stock</li><li>Tableau de bord et graphiques</li><li>Reçus PDF et envoi WhatsApp</li><li>Équipe : gérants et caissiers</li></ul>
+            <a class="btn btn-brand" href="app.html#inscription">Créer mon compte</a>
+          </article>
+          <article class="price reveal">
+            <h3>Accompagnement et formation</h3>
+            <p class="amount">10 000 <small>FCFA / mois</small></p>
+            <p class="per">en plus de l'abonnement</p>
+            <ul class="ticks"><li>Prise en main avec vous</li><li>Formation de votre équipe</li><li>Support de proximité par WhatsApp</li></ul>
+            <a class="btn btn-outline" href="#contact">Me renseigner</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== QUESTIONS ========== -->
+    <section class="section" id="faq">
+      <div class="wrap wrap-narrow">
+        <p class="label reveal">Questions</p>
+        <h2 class="big reveal"><span class="dark">Questions fréquentes.</span> <span class="soft">Vous vous posez encore des questions ? Voici les réponses.</span></h2>
+        <div class="faq reveal">
+          <details><summary>Je ne suis pas à l'aise avec l'informatique. Est-ce pour moi ?</summary><p>Oui. Gesti-Local est pensée pour vendre en quelques touches : vous touchez le produit, vous choisissez le paiement, vous validez. Si vous savez utiliser WhatsApp, vous saurez utiliser Gesti-Local.</p></details>
+          <details><summary>Est-ce que ça marche sur mon téléphone ?</summary><p>Oui. Gesti-Local fonctionne sur téléphone, tablette et ordinateur, directement dans le navigateur. Vous pouvez même l'ajouter à l'écran d'accueil de votre téléphone. Une connexion internet est nécessaire pour le moment.</p></details>
+          <details><summary>Gesti-Local encaisse-t-elle l'argent de Wave et d'Orange Money ?</summary><p>Non. Gesti-Local enregistre vos encaissements et calcule les soldes de vos comptes à partir de vos opérations. Vous continuez à utiliser vos applications de paiement habituelles.</p></details>
+          <details><summary>Combien ça coûte ?</summary><p>L'abonnement au cahier numérique est de 7 000 FCFA par mois et par utilisateur. L'accompagnement et la formation, en option, coûtent 10 000 FCFA par mois. Une licence Excel automatisée est aussi disponible à 100 000 FCFA, en paiement unique.</p></details>
+          <details><summary>Mes données sont-elles en sécurité ?</summary><p>Vous avez votre propre mot de passe, et chaque boutique ne voit que ses propres données. Rien n'est effacé en cachette : une opération annulée reste visible avec son motif. Et vous pouvez exporter toutes vos opérations vers Excel quand vous le souhaitez.</p></details>
+          <details><summary>Puis-je donner accès à mes employés sans qu'ils voient tout ?</summary><p>Oui. Vous invitez un gérant ou un caissier avec un simple code, et chacun crée son propre compte. Le caissier vend et enregistre les dépenses ; vous gardez la main sur les paramètres et sur l'équipe.</p></details>
+          <details><summary>Mes clients me doivent déjà de l'argent. Comment le reprendre ?</summary><p>Vous enregistrez le crédit existant sur la fiche du client. Ensuite, Gesti-Local suit les paiements, vous montre qui doit combien, et vous permet de relancer sur WhatsApp.</p></details>
+          <details><summary>Puis-je envoyer les reçus à mes clients ?</summary><p>Oui. Chaque vente peut produire un reçu ou une facture PDF. Sur téléphone, il part directement sur WhatsApp. Sur ordinateur, WhatsApp s'ouvre avec le message et un lien sécurisé vers le reçu.</p></details>
+          <details><summary>Je n'ai pas d'adresse e-mail. Puis-je quand même m'inscrire ?</summary><p>Oui. Vous pouvez créer votre compte avec votre numéro de téléphone et votre mot de passe.</p></details>
+          <details><summary>Et si je veux arrêter ?</summary><p>Vous exportez vos opérations vers Excel, et vous gardez tous vos chiffres. Vos données restent les vôtres.</p></details>
+          <details><summary>Comment avoir une démonstration ou de l'aide ?</summary><p>Écrivez-moi sur WhatsApp au +221 77 761 05 67. Je vous réponds et je vous montre comment faire.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== À PROPOS ========== -->
+    <section class="section section-soft" id="apropos">
+      <div class="wrap">
+        <div class="about">
+          <figure class="founder reveal">
+            <div class="founder-photo"><img src="images/landing/fondateur.jpg" alt="El Hadji Alassane Siby Kamara" width="640" height="640"></div>
+            <figcaption>
+              <b>El Hadji Alassane Siby Kamara</b>
+              <span>Entrepreneur numérique</span>
+              <span class="founder-role">Fondateur de Gesti-Local</span>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/alassane-siby-kamara" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg>Voir le profil LinkedIn</a>
+            </figcaption>
+          </figure>
+          <div class="about-text reveal">
+            <p class="label">À propos</p>
+            <h2 class="big"><span class="dark">Un outil né dans les boutiques de Thiès.</span></h2>
+            <p>Gesti-Local est née d'un constat simple : des commerçants qui travaillent beaucoup, mais qui ne maîtrisent pas leur argent. Le cahier, l'Excel compliqué ou les logiciels trop complexes ne leur donnent jamais une vision claire de leur activité.</p>
+            <p>Son fondateur, <b>El Hadji Alassane Siby Kamara</b>, entrepreneur numérique, a voulu changer cela. Il a créé Gesti-Local pour offrir aux commerçants un outil <b>prêt à l'emploi, simple à prendre en main, adapté à Thiès</b>, avec un accompagnement de proximité par WhatsApp.</p>
+            <p>Son but : que chaque commerçant sache, chaque soir, où il en est vraiment, et puisse faire grandir son activité en confiance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PREUVES (à activer quand les images sont prêtes) ========== -->
+    <!-- Pour afficher cette section : retirez l'attribut « hidden », puis ajoutez vos images dans images/landing/ -->
+    <section class="section" id="preuves" hidden>
+      <div class="wrap">
+        <h2 class="big"><span class="dark">Des documents qui inspirent confiance.</span> <span class="soft">Factures, devis, reçus : voici ce que vos clients reçoivent.</span></h2>
+        <div class="proof-grid">
+          <figure class="proof"><img src="images/landing/preuve-facture.webp" alt="Facture" loading="lazy" hidden><figcaption>Facture complète</figcaption></figure>
+          <figure class="proof"><img src="images/landing/preuve-devis.webp" alt="Devis" loading="lazy" hidden><figcaption>Devis</figcaption></figure>
+          <figure class="proof"><img src="images/landing/preuve-ticket.webp" alt="Ticket de caisse" loading="lazy" hidden><figcaption>Ticket de caisse</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section section-cta" id="contact">
+      <div class="wrap">
+        <h2 class="big reveal"><span class="light">Prêt à ne plus jamais deviner ?</span> <span class="dim">Créez votre compte maintenant, ou écrivez-moi pour une démonstration.</span></h2>
+        <div class="hero-cta reveal">
+          <a class="btn btn-white btn-lg" href="app.html#inscription">Créer mon compte <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost-light btn-lg js-login" href="app.html">Se connecter</a>
+        </div>
+        <div class="contact-grid reveal">
+          <a class="contact" href="https://wa.me/221777610567?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20Gesti-Local." target="_blank" rel="noopener"><span class="wa-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3C8.85 3 3.02 8.82 3.02 15.99c0 2.29.6 4.53 1.74 6.51L3 29l6.68-1.74a13 13 0 0 0 6.33 1.62h.01c7.17 0 13-5.83 13-13S23.19 3 16.02 3zm0 23.68c-1.95 0-3.86-.52-5.53-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.63 10.63 0 0 1-1.63-5.72c0-5.91 4.81-10.72 10.73-10.72 2.86 0 5.55 1.12 7.57 3.14a10.65 10.65 0 0 1 3.14 7.58c0 5.91-4.81 10.72-10.71 10.72zm5.88-8.03c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.67s1.16 3.1 1.32 3.31c.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg></span><span><small>WhatsApp</small><b>+221 77 761 05 67</b></span></a>
+          <a class="contact" href="tel:+221777610567"><svg class="i"><use href="#i-phone"/></svg><span><small>Téléphone</small><b>+221 77 761 05 67</b></span></a>
+          <a class="contact" href="mailto:gestionlocale@gmail.com"><svg class="i"><use href="#i-mail"/></svg><span><small>E-mail</small><b>gestionlocale@gmail.com</b></span></a>
+          <div class="contact"><svg class="i"><use href="#i-pin"/></svg><span><small>Adresse</small><b>Thiès, Sénégal</b></span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="images/GESTI-LOCAL_logo.png" alt="Gesti-Local" width="170" height="43" loading="lazy">
+          <p>Digitalisez votre activité, développez votre business.</p>
+          <p class="foot-motto"><b>Digital bu leer, liggéey bu yomb</b><br>Un numérique clair, un travail simplifié.</p>
+        </div>
+        <div>
+          <h4>Produit</h4>
+          <a href="#f-caisse">Vente express</a><a href="#f-depenses">Recettes et dépenses</a><a href="#f-tresorerie">Soldes des comptes</a><a href="#f-credits">Crédits clients</a><a href="#f-recus">Reçus et factures</a><a href="#f-tableau">Tableau de bord</a><a href="#f-stock">Stock et marges</a><a href="#f-equipe">Équipe</a>
+        </div>
+        <div>
+          <h4>Solutions</h4>
+          <a href="#probleme">Pour les commerçants</a><a href="#f-credits">Pour ceux qui vendent à crédit</a><a href="#f-equipe">Pour les équipes</a><a href="#demarrer">Pour démarrer</a><a href="#bientot">Bientôt</a>
+        </div>
+        <div>
+          <h4>Ressources</h4>
+          <a href="#faq">Questions fréquentes</a><a href="#tarifs">Tarifs</a><a href="#apropos">À propos</a><a href="#contact">Contact</a><a class="js-login" href="app.html">Se connecter</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <a href="https://wa.me/221777610567" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:gestionlocale@gmail.com">gestionlocale@gmail.com</a><a href="https://www.linkedin.com/in/alassane-siby-kamara" target="_blank" rel="noopener">LinkedIn</a><span>Thiès, Sénégal</span>
+        </div>
+      </div>
+      <!-- Informations légales : remplacez 123456789 par vos vrais numéros -->
+      <div class="foot-legal">
+        <div><small>Entreprise</small><b>Gesti-Local</b><span>Thiès, Sénégal</span></div>
+        <div><small>NINEA</small><b>123456789</b></div>
+        <div><small>Registre du commerce (RCCM)</small><b>123456789</b></div>
+      </div>
+      <p class="foot-copy">© <span id="year">2026</span> Gesti-Local · Tous droits réservés</p>
+    </div>
+  </footer>
+
+  <!-- Aide par WhatsApp -->
+  <div class="chat-bubble" id="chatBubble" role="status">
+    <button class="chat-close" id="chatClose" type="button" aria-label="Fermer">×</button>
+    <b>Besoin d'aide ?</b>
+    <p>Écrivez-moi sur WhatsApp, je vous réponds et je vous montre comment faire.</p>
   </div>
+  <a class="chat-btn" id="chatBtn" href="https://wa.me/221777610567?text=Bonjour%2C%20je%20souhaite%20une%20d%C3%A9monstration%20de%20Gesti-Local." target="_blank" rel="noopener"><span class="wa-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.02 3C8.85 3 3.02 8.82 3.02 15.99c0 2.29.6 4.53 1.74 6.51L3 29l6.68-1.74a13 13 0 0 0 6.33 1.62h.01c7.17 0 13-5.83 13-13S23.19 3 16.02 3zm0 23.68c-1.95 0-3.86-.52-5.53-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.63 10.63 0 0 1-1.63-5.72c0-5.91 4.81-10.72 10.73-10.72 2.86 0 5.55 1.12 7.57 3.14a10.65 10.65 0 0 1 3.14 7.58c0 5.91-4.81 10.72-10.71 10.72zm5.88-8.03c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.72.16-.21.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.67s1.16 3.1 1.32 3.31c.16.21 2.28 3.48 5.53 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg></span>Discuter sur WhatsApp</a>
+  <div class="bar" id="bar"><a class="btn btn-brand" href="app.html#inscription">Créer mon compte</a><a class="btn btn-light js-login" href="app.html">Se connecter</a></div>
 
-  <div id="form-modal" class="modal hidden"><div class="modal-card"><div id="form-body"></div></div></div>
-
-  <div id="receipt-modal" class="modal hidden">
-    <div class="modal-card wide">
-      <div id="fmt-box" class="fmt">
-        <button class="fmt-btn active" data-fmt="a4" type="button">Facture A4</button>
-        <button class="fmt-btn" data-fmt="ticket" type="button">Ticket 80 mm</button>
-      </div>
-      <div id="receipt-sheet" class="receipt"></div>
-      <div class="modal-actions">
-        <button id="r-print" class="btn btn-light" type="button">Imprimer</button>
-        <button id="r-pdf" class="btn btn-light" type="button">Télécharger en PDF</button>
-        <button id="r-whatsapp" class="btn btn-whatsapp" type="button"><span class="wa-ico"></span>Envoyer sur WhatsApp</button>
-        <button id="r-close" class="btn btn-danger-soft" type="button">Fermer</button>
-      </div>
-    </div>
-  </div>
-
-  <dialog id="settings-dialog">
-    <div class="panel-heading">
-      <h2>Paramètres</h2>
-      <button id="close-settings" class="icon-btn" type="button" aria-label="Fermer">×</button>
-    </div>
-
-    <div class="sep first">Mon commerce (affiché sur le reçu)</div>
-    <div class="field"><label for="business-name">Nom du commerce</label><input id="business-name" type="text"></div>
-    <div class="field"><label for="business-address">Adresse</label><input id="business-address" type="text"></div>
-    <div class="row">
-      <div class="field"><label for="business-phone">Téléphone</label><input id="business-phone" type="text" placeholder="+221 ..."></div>
-      <div class="field"><label for="business-email">E-mail</label><input id="business-email" type="text"></div>
-    </div>
-    <div class="row">
-      <div class="field"><label for="business-ninea">NINEA</label><input id="business-ninea" type="text"></div>
-      <div class="field"><label for="business-rc">Registre de commerce (RC)</label><input id="business-rc" type="text"></div>
-    </div>
-    <div class="field"><label for="receipt-footer">Message en bas du reçu</label><input id="receipt-footer" type="text" placeholder="Merci pour votre confiance."></div>
-
-    <div class="sep">Mon compte</div>
-    <p class="muted small">Connecté en tant que <b id="account-email"></b> (<span id="account-role"></span>).</p>
-    <div class="field">
-      <label for="new-password">Nouveau mot de passe (8 caractères minimum)</label>
-      <input id="new-password" type="password" autocomplete="new-password">
-    </div>
-    <button id="btn-change-password" class="btn btn-light btn-block" type="button">Changer le mot de passe</button>
-    <button id="btn-logout" class="btn btn-light btn-block" type="button">Se déconnecter</button>
-
-    <div class="modal-actions">
-      <button id="cancel-settings" class="btn btn-light" type="button">Annuler</button>
-      <button id="save-settings" class="btn btn-primary" type="button">Enregistrer</button>
-    </div>
-  </dialog>
-
-  <div id="auth" class="auth hidden">
-    <div class="auth-card">
-      <img class="auth-logo" src="images/GESTI-LOCAL_logo.png" alt="Gesti-Local">
-      <p id="auth-message" class="auth-message hidden" role="alert"></p>
-
-      <form id="form-login" class="auth-pane" data-pane="login">
-        <h2>Connexion</h2>
-        <label>E-mail ou téléphone<input id="login-email" type="text" inputmode="email" autocomplete="username" placeholder="nom@exemple.com ou 77 000 00 00" required></label>
-        <label>Mot de passe<span class="pw"><input id="login-password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle" data-toggle-password="login-password">Voir</button></span></label>
-        <button class="btn-go btn-go-ok" type="submit">Se connecter</button>
-        <button class="auth-link" type="button" data-go="reset">Mot de passe oublié ?</button>
-        <button class="auth-link" type="button" data-go="signup">Pas encore de compte ? Créer un compte</button>
-      </form>
-
-      <form id="form-signup" class="auth-pane" data-pane="signup">
-        <h2>Créer mon compte</h2>
-        <label>E-mail ou téléphone<input id="signup-email" type="text" inputmode="email" autocomplete="username" placeholder="nom@exemple.com ou 77 000 00 00" required></label>
-        <label>Mot de passe (8 caractères minimum)<span class="pw"><input id="signup-password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-toggle" data-toggle-password="signup-password">Voir</button></span></label>
-        <label>Confirmer le mot de passe<input id="signup-password2" type="password" autocomplete="new-password" minlength="8" required></label>
-        <button class="btn-go btn-go-ok" type="submit">Créer mon compte</button>
-        <button class="auth-link" type="button" data-go="login">J'ai déjà un compte</button>
-      </form>
-
-      <form id="form-reset" class="auth-pane" data-pane="reset">
-        <h2>Mot de passe oublié</h2>
-        <label>Adresse e-mail du compte<input id="reset-email" type="text" inputmode="email" autocomplete="username" required></label>
-        <button class="btn-go btn-go-ok" type="submit">Envoyer le lien</button>
-        <button class="auth-link" type="button" data-go="login">Retour à la connexion</button>
-      </form>
-
-      <div class="auth-pane" data-pane="shop">
-        <h2>Bienvenue</h2>
-        <form id="form-shop" class="auth-form">
-          <p class="muted small">Vous créez votre commerce ? Ces informations apparaîtront sur vos reçus. Vous pourrez les modifier dans les paramètres.</p>
-          <label>Nom du commerce<input id="shop-new-name" type="text" autocomplete="organization" required></label>
-          <label>Téléphone<input id="shop-new-phone" type="tel" autocomplete="tel" placeholder="+221 ..."></label>
-          <label>Adresse<input id="shop-new-address" type="text" autocomplete="street-address" placeholder="Quartier, ville"></label>
-          <button class="btn-go btn-go-ok" type="submit">Créer ma boutique</button>
-        </form>
-        <div class="auth-sep"><span>ou</span></div>
-        <form id="form-join" class="auth-form">
-          <p class="muted small">Un propriétaire vous a invité ? Entrez le code qu'il vous a donné.</p>
-          <label>Code d'invitation<input id="join-code" type="text" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX" required></label>
-          <button class="btn-go btn-go-receipt" type="submit">Rejoindre la boutique</button>
-        </form>
-        <button class="auth-link" type="button" data-logout="1">Se déconnecter</button>
-      </div>
-
-      <div class="auth-pane" data-pane="config">
-        <h2>Configuration à terminer</h2>
-        <p class="muted">Ouvrez le fichier <b>config.js</b> et remplacez les deux valeurs par l'adresse et la clé publique de votre projet Supabase (Project Settings, puis API).</p>
-      </div>
-    </div>
-  </div>
-
-  <div id="flash" class="flash hidden" aria-live="polite">
-    <div class="flash-card">
-      <svg viewBox="0 0 52 52" class="flash-check"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg>
-      <b id="flash-title">Vente enregistrée</b>
-      <span id="flash-sub"></span>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status"></div>
-  <div id="busy" class="busy hidden">Chargement...</div>
-
-  <script src="config.js"></script>
-  <script src="api.js"></script>
-  <script src="pdf.js"></script>
-  <script src="charts.js"></script>
-  <script src="app.js"></script>
-  <script src="pages.js"></script>
-  <script src="pages-gestion.js"></script>
-  <script src="pages-equipe.js"></script>
-  <script src="auth.js"></script>
+  <script src="landing.js"></script>
 </body>
 </html>
