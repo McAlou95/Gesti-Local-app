@@ -1,13 +1,10 @@
 "use strict";
 
-// Crédits clients, produits et services, clients et fournisseurs, catégories.
-
 const SETTLE_METHOD = { cash: "especes", wave: "wave", orange_money: "orange_money", bank: "banque", other: "especes" };
 const PARTY_KIND_LABEL = { client: "Client", fournisseur: "Fournisseur", les_deux: "Client et fournisseur" };
 
 const emptyRow = (columns, text) => `<tr><td colspan="${columns}" class="empty">${escapeHTML(text)}</td></tr>`;
 
-// ---------- Crédits clients ----------
 const credits = { run: 0, debts: [], info: {}, accounts: [] };
 
 async function loadCredits() {
@@ -41,10 +38,10 @@ async function loadCredits() {
       const info = credits.info[debt.party_id] || {};
       return `
         <tr>
-          <td><b>${escapeHTML(debt.name)}</b></td>
-          <td class="hide-sm">${escapeHTML(info.phone || "")}</td>
-          <td class="r"><b class="amt-dep">${money(Number(debt.balance))}</b></td>
-          <td class="nowrap">
+          <td class="c-title"><b>${escapeHTML(debt.name)}</b></td>
+          <td class="hide-sm c-hide">${escapeHTML(info.phone || "")}</td>
+          <td class="r c-amount"><b class="amt-dep">${money(Number(debt.balance))}</b></td>
+          <td class="nowrap c-action c-actions">
             <button class="mini" type="button" data-credit-detail="${debt.party_id}">Détail</button>
             <button class="mini mini-ok" type="button" data-credit-pay="${debt.party_id}">Encaisser</button>
             ${info.phone ? `<a class="mini" target="_blank" rel="noopener" href="${whatsappLink(info.phone, reminderText(debt))}">Relancer</a>` : ""}
@@ -151,9 +148,9 @@ async function showCreditDetail(partyId) {
           <tbody>${rows.map(row => {
             const payment = row.is_settlement;
             return `<tr>
-              <td class="nowrap">${formatDateTime(row.occurred_at)}</td>
-              <td>${payment ? "Remboursement" : "Vente à crédit"}<br><small class="muted">${escapeHTML(row.label)}</small></td>
-              <td class="r nowrap"><span class="${payment ? "amt-rec" : "amt-dep"}">${payment ? "−" : "+"} ${money(Number(row.total_amount))}</span></td>
+              <td class="nowrap c-date">${formatDateTime(row.occurred_at)}</td>
+              <td class="c-title">${payment ? "Remboursement" : "Vente à crédit"}<br><small class="muted">${escapeHTML(row.label)}</small></td>
+              <td class="r nowrap c-amount"><span class="${payment ? "amt-rec" : "amt-dep"}">${payment ? "−" : "+"} ${money(Number(row.total_amount))}</span></td>
             </tr>`;
           }).join("") || emptyRow(3, "Aucune opération.")}</tbody>
         </table>
@@ -173,7 +170,6 @@ async function showCreditDetail(partyId) {
   }
 }
 
-// ---------- Produits et services ----------
 const products = { rows: [], run: 0 };
 
 async function loadProducts() {
@@ -206,14 +202,14 @@ function renderProducts() {
 
     return `
       <tr class="${product.active ? "" : "row-cancelled"}">
-        <td><b>${escapeHTML(product.name)}</b>${product.active ? "" : ' <span class="badge badge-pay">Archivé</span>'}
+        <td class="c-title"><b>${escapeHTML(product.name)}</b>${product.active ? "" : ' <span class="badge badge-pay">Archivé</span>'}
           ${product.category ? `<br><small class="muted">${escapeHTML(product.category)}</small>` : ""}</td>
-        <td class="hide-sm">${product.kind === "service" ? "Service" : "Produit"}</td>
-        <td class="r hide-sm">${money(Number(product.purchase_price))}</td>
-        <td class="r"><b>${money(Number(product.sale_price))}</b></td>
-        <td class="r hide-sm">${money(Number(product.margin_unit))}<br><small class="muted">${Number(product.margin_rate)} %</small></td>
-        <td class="r">${stock}</td>
-        <td class="nowrap">${canManage() ? `<button class="mini" type="button" data-product="${product.id}">Modifier</button>` : ""}</td>
+        <td class="hide-sm c-hide">${product.kind === "service" ? "Service" : "Produit"}</td>
+        <td class="r hide-sm c-hide">${money(Number(product.purchase_price))}</td>
+        <td class="r c-amount"><b>${money(Number(product.sale_price))}</b></td>
+        <td class="r hide-sm c-date">Marge ${money(Number(product.margin_unit))} <small class="muted">${Number(product.margin_rate)} %</small></td>
+        <td class="r c-tag">${stock}</td>
+        <td class="nowrap c-action">${canManage() ? `<button class="mini" type="button" data-product="${product.id}">Modifier</button>` : ""}</td>
       </tr>`;
   }).join("") : emptyRow(7, "Aucun produit. Ajoutez le premier avec le bouton ci-dessus.");
 }
@@ -266,7 +262,6 @@ function productForm(product) {
   });
 }
 
-// ---------- Clients et fournisseurs ----------
 const parties = { rows: [], debts: {}, run: 0 };
 
 async function loadParties() {
@@ -308,11 +303,11 @@ function renderParties() {
 
     return `
       <tr class="${party.active ? "" : "row-cancelled"}">
-        <td><b>${escapeHTML(party.name)}</b>${party.active ? "" : ' <span class="badge badge-pay">Archivé</span>'}</td>
-        <td class="hide-sm"><span class="badge badge-pay">${PARTY_KIND_LABEL[party.kind] || party.kind}</span></td>
-        <td>${escapeHTML(party.phone || "")}${party.address ? `<br><small class="muted">${escapeHTML(party.address)}</small>` : ""}</td>
-        <td class="r">${owed > 0 ? `<b class="amt-dep">${money(owed)}</b>` : '<span class="muted">-</span>'}</td>
-        <td class="nowrap">
+        <td class="c-title"><b>${escapeHTML(party.name)}</b>${party.active ? "" : ' <span class="badge badge-pay">Archivé</span>'}</td>
+        <td class="hide-sm c-tag"><span class="badge badge-pay">${PARTY_KIND_LABEL[party.kind] || party.kind}</span></td>
+        <td class="c-date">${escapeHTML(party.phone || "")}${party.address ? `<br><small class="muted">${escapeHTML(party.address)}</small>` : ""}</td>
+        <td class="r c-amount">${owed > 0 ? `<b class="amt-dep">${money(owed)}</b>` : '<span class="muted">-</span>'}</td>
+        <td class="nowrap c-action">
           ${canManage() ? `<button class="mini" type="button" data-party="${party.id}">Modifier</button>` : ""}
           ${party.phone ? `<a class="mini" target="_blank" rel="noopener" href="${whatsappLink(party.phone, "Bonjour " + party.name + ",")}">WhatsApp</a>` : ""}
         </td>
@@ -362,7 +357,6 @@ function partyForm(party) {
   });
 }
 
-// ---------- Catégories ----------
 const categoryPage = { rows: [], run: 0 };
 
 async function loadCategoriesPage() {
@@ -429,9 +423,7 @@ async function toggleCategory(category) {
   }
 }
 
-// ---------- Événements ----------
 function bindManagementEvents() {
-  // Crédits
   $("credits-body").addEventListener("click", event => {
     const detail = event.target.closest("[data-credit-detail]");
     const pay = event.target.closest("[data-credit-pay]");
@@ -443,7 +435,6 @@ function bindManagementEvents() {
     }
   });
 
-  // Produits
   $("products-search").addEventListener("input", renderProducts);
   $("products-add").addEventListener("click", () => productForm(null));
   $("products-body").addEventListener("click", event => {
@@ -451,7 +442,6 @@ function bindManagementEvents() {
     if (button) productForm(products.rows.find(item => item.id === button.dataset.product));
   });
 
-  // Clients et fournisseurs
   $("parties-search").addEventListener("input", renderParties);
   $("parties-filter").addEventListener("change", renderParties);
   $("parties-add").addEventListener("click", () => partyForm(null));
@@ -460,7 +450,6 @@ function bindManagementEvents() {
     if (button) partyForm(parties.rows.find(item => item.id === button.dataset.party));
   });
 
-  // Catégories
   document.querySelectorAll("[data-add-cat]").forEach(button => {
     button.addEventListener("click", () => categoryForm(button.dataset.addCat, null));
   });

@@ -1,8 +1,5 @@
 "use strict";
 
-// Navigation, tableau de bord, transactions et trésorerie.
-// Les fiches (produits, clients, catégories) et les crédits sont dans pages-gestion.js.
-
 const canManage = () => state.role === "owner" || state.role === "manager";
 
 const PAYMENT_COLORS = {
@@ -24,7 +21,6 @@ const KIND_LABEL = {
 
 const loadingHTML = '<p class="chart-empty">Chargement...</p>';
 
-// ---------- Dates ----------
 function ymd(date) {
   const pad = n => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -40,7 +36,6 @@ function formatDateTime(text) {
   return new Date(text).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
-// Période : aujourd'hui, 7 jours, mois en cours, mois dernier, année, ou dates choisies
 function presetRange(preset, fromId, toId) {
   const now = new Date();
   const today = ymd(now);
@@ -62,7 +57,6 @@ function presetRange(preset, fromId, toId) {
   return from <= to ? [from, to] : [to, from];
 }
 
-// ---------- Noms lisibles ----------
 const nameOf = (list, id, field) => {
   const record = list.find(item => item.id === id);
   return record ? getField(record, field) || "" : "";
@@ -85,7 +79,6 @@ function accountLogo(kind) {
   return '<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#0747a6"/><path d="M8 16l12-7 12 7M11 17v10M18 17v10M22 17v10M29 17v10M8 30h24" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 
-// ---------- Fenêtre de saisie ----------
 function openModal(html) {
   $("form-body").innerHTML = html;
   $("form-modal").classList.remove("hidden");
@@ -169,7 +162,6 @@ function openForm({ title, intro, fields, submit = "Enregistrer", onSubmit }) {
   if (first) first.focus();
 }
 
-// ---------- Navigation ----------
 const PAGES = {
   dashboard: () => loadDashboard(),
   caisse: null,
@@ -198,6 +190,24 @@ function closeSidebar() {
   $("scrim").classList.add("hidden");
 }
 
+function openSheet() {
+  $("more-sheet").classList.remove("hidden");
+  document.body.classList.add("sheet-open");
+}
+
+function closeSheet() {
+  $("more-sheet").classList.add("hidden");
+  document.body.classList.remove("sheet-open");
+}
+
+function updateTabs(name) {
+  const tabs = Array.from(document.querySelectorAll(".tab[data-page]"));
+  const current = tabs.find(tab => !tab.classList.contains("hidden") && tab.dataset.page === name);
+
+  tabs.forEach(tab => tab.classList.toggle("active", tab === current));
+  $("tab-more").classList.toggle("active", !current);
+}
+
 function showPage(name) {
   if (!allowedPages().includes(name)) name = "caisse";
 
@@ -207,6 +217,8 @@ function showPage(name) {
   document.querySelectorAll(".page").forEach(page => page.classList.toggle("hidden", page.id !== "page-" + name));
   document.querySelectorAll(".nav-item[data-page]").forEach(item => item.classList.toggle("active", item.dataset.page === name));
   document.body.classList.toggle("on-caisse", name === "caisse");
+  updateTabs(name);
+  closeSheet();
 
   closeSidebar();
   window.scrollTo(0, 0);
@@ -214,7 +226,6 @@ function showPage(name) {
   if (PAGES[name]) PAGES[name]();
 }
 
-// Appelée après la connexion, quand la boutique est chargée
 function startShell() {
   const allowed = allowedPages();
 
@@ -222,6 +233,18 @@ function startShell() {
     item.classList.toggle("hidden", !allowed.includes(item.dataset.page));
   });
 
+  const tabPages = state.role === "cashier" ? ["caisse", "produits", "tiers"] : ["caisse", "dashboard", "transactions", "tresorerie"];
+
+  document.body.dataset.role = state.role;
+  document.querySelectorAll(".tab[data-page]").forEach(tab => {
+    tab.classList.toggle("hidden", !tabPages.includes(tab.dataset.page));
+  });
+  document.querySelectorAll(".sheet-grid [data-page]").forEach(item => {
+    item.classList.toggle("hidden", !allowed.includes(item.dataset.page) || tabPages.includes(item.dataset.page));
+  });
+
+  $("more-shop").textContent = state.shop.name;
+  $("more-user").textContent = `${displayLogin(state.user.email)} · ${ROLE_LABEL[state.role] || ""}`;
   $("nav-shop").textContent = state.shop.name;
   $("nav-user").textContent = `${displayLogin(state.user.email)} · ${ROLE_LABEL[state.role] || ""}`;
 
@@ -230,10 +253,8 @@ function startShell() {
   startLive();
 }
 
-// ---------- Tableau de bord ----------
 const dash = { preset: "month", run: 0 };
 
-// Évolution par rapport à la période précédente. goodWhenUp : une hausse est une bonne nouvelle.
 function delta(current, previous, goodWhenUp = true) {
   if (!(previous > 0)) return current > 0 ? '<em class="delta">Nouveau</em>' : "";
 
@@ -263,7 +284,6 @@ async function loadDashboard() {
   const days = Math.round((parseDay(to) - parseDay(from)) / 86400000) + 1;
   const unit = days > 62 ? "month" : "day";
 
-  // Période précédente, de même durée, pour comparer
   const prevTo = parseDay(from);
   prevTo.setDate(prevTo.getDate() - 1);
   const prevFrom = new Date(prevTo);
@@ -325,7 +345,6 @@ function renderDashboard(data) {
     statCard("neu", "Remboursements reçus", money(Number(o.creances_encaissees)), "Dettes encaissées sur la période")
   ].join("");
 
-  // Évolution
   const rows = series.map(point => {
     const date = parseDay(point.period);
     return {
@@ -341,7 +360,6 @@ function renderDashboard(data) {
   });
   Charts.bars($("chart-series"), rows);
 
-  // Argent par compte
   $("dash-accounts").innerHTML = cash.length ? `
     <ul class="mini-list">
       ${cash.map(account => `
@@ -353,7 +371,6 @@ function renderDashboard(data) {
       <li class="mini-total"><span class="grow">Total disponible</span><b>${money(available)}</b></li>
     </ul>` : '<p class="chart-empty">Aucun compte.</p>';
 
-  // Modes de paiement
   Charts.donut($("chart-payment"),
     byPayment.filter(item => item.flow === "recette").map(item => ({
       label: PAYMENT_LABEL[item.payment_method] || item.payment_method,
@@ -361,7 +378,6 @@ function renderDashboard(data) {
       color: PAYMENT_COLORS[item.payment_method] || "#5f7168"
     })), "Recettes");
 
-  // Dépenses par catégorie
   Charts.hbars($("chart-categories"),
     byCategory.filter(item => item.flow === "depense").map(item => ({
       label: item.category,
@@ -369,7 +385,6 @@ function renderDashboard(data) {
       note: plural(Number(item.operations), "opération")
     })), "#d9381e");
 
-  // Produits les plus vendus
   $("top-products").innerHTML = top.length ? `
     <table class="mini-table">
       <thead><tr><th>Produit</th><th class="r">Qté</th><th class="r">Chiffre d'affaires</th><th class="r hide-sm">Marge</th></tr></thead>
@@ -379,7 +394,6 @@ function renderDashboard(data) {
       </tbody>
     </table>` : '<p class="chart-empty">Aucune vente sur cette période.</p>';
 
-  // Crédits
   $("dash-credits").innerHTML = debts.length ? `
     <ul class="mini-list">
       ${debts.slice(0, 5).map(debt => `
@@ -388,7 +402,6 @@ function renderDashboard(data) {
       <li class="mini-total"><span class="grow">Total à recevoir</span><b>${money(owed)}</b></li>
     </ul>` : '<p class="chart-empty">Aucun crédit en cours.</p>';
 
-  // Stock
   $("dash-stock").innerHTML = alerts.length ? `
     <ul class="mini-list">
       ${alerts.map(item => `
@@ -396,7 +409,6 @@ function renderDashboard(data) {
     </ul>` : '<p class="chart-empty">Aucune alerte de stock.</p>';
 }
 
-// ---------- Transactions ----------
 const tx = { page: 1, size: 50, total: 0, rows: [], run: 0, ready: false };
 
 function fillTransactionFilters() {
@@ -447,17 +459,17 @@ function transactionRowHTML(row, withActions) {
 
   return `
     <tr class="${cancelled ? "row-cancelled" : ""}">
-      <td class="nowrap">${formatDateTime(row.occurred_at)}</td>
-      <td class="hide-sm">${escapeHTML(row.number)}</td>
-      <td>${escapeHTML(row.label)}${cancelled ? ` <span class="badge badge-dep">Annulée</span>` : ""}
+      <td class="nowrap c-date">${formatDateTime(row.occurred_at)}</td>
+      <td class="hide-sm c-hide">${escapeHTML(row.number)}</td>
+      <td class="c-title">${escapeHTML(row.label)}${cancelled ? ` <span class="badge badge-dep">Annulée</span>` : ""}
         ${cancelled && row.cancel_reason ? `<br><small class="muted">${escapeHTML(row.cancel_reason)}</small>` : ""}</td>
-      <td class="hide-sm"><span class="badge ${out ? "badge-dep" : "badge-rec"}">${out ? "Dépense" : "Recette"}</span></td>
-      <td><span class="badge badge-pay">${escapeHTML(PAYMENT_LABEL[row.payment_method] || row.payment_method)}</span></td>
-      <td class="hide-md">${escapeHTML(accountName(row.account_id))}</td>
-      <td class="hide-md">${escapeHTML(categoryName(row.category_id))}</td>
-      <td class="hide-md">${escapeHTML(partyName(row.party_id))}</td>
-      <td class="r nowrap">${cancelled ? `<s>${amountCell(row)}</s>` : amountCell(row)}</td>
-      ${withActions ? `<td class="nowrap">
+      <td class="hide-sm c-hide"><span class="badge ${out ? "badge-dep" : "badge-rec"}">${out ? "Dépense" : "Recette"}</span></td>
+      <td class="c-tag"><span class="badge badge-pay">${escapeHTML(PAYMENT_LABEL[row.payment_method] || row.payment_method)}</span></td>
+      <td class="hide-md c-hide">${escapeHTML(accountName(row.account_id))}</td>
+      <td class="hide-md c-hide">${escapeHTML(categoryName(row.category_id))}</td>
+      <td class="hide-md c-hide">${escapeHTML(partyName(row.party_id))}</td>
+      <td class="r nowrap c-amount">${cancelled ? `<s>${amountCell(row)}</s>` : amountCell(row)}</td>
+      ${withActions ? `<td class="nowrap c-action">
         <button class="mini" type="button" data-receipt="${row.id}">Reçu</button>
         ${canManage() && !cancelled ? `<button class="mini mini-danger" type="button" data-cancel="${row.id}">Annuler</button>` : ""}
       </td>` : ""}
@@ -544,7 +556,6 @@ async function exportTransactions() {
       row.status === "annule" ? "Annulée" : "Valide"
     ].map(csvCell).join(";"));
 
-    // Le BOM permet à Excel d'afficher correctement les accents
     const blob = new Blob(["\ufeff" + [header.map(csvCell).join(";"), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
     saveFile(new File([blob], `transactions_${ymd(new Date())}.csv`, { type: "text/csv" }));
     notify(`${all.length} opération(s) exportée(s).`);
@@ -555,7 +566,6 @@ async function exportTransactions() {
   }
 }
 
-// ---------- Trésorerie ----------
 const treasury = { selected: null, run: 0 };
 
 async function loadTreasury() {
@@ -623,11 +633,11 @@ async function loadMovements() {
 
       return `
         <tr>
-          <td class="nowrap">${formatDateTime(row.occurred_at)}</td>
-          <td>${escapeHTML(row.label)}</td>
-          <td class="hide-sm">${escapeHTML(categoryName(row.category_id))}</td>
-          <td class="hide-sm">${escapeHTML(partyName(row.party_id))}</td>
-          <td class="r nowrap"><span class="${outgoing ? "amt-dep" : "amt-rec"}">${outgoing ? "−" : "+"} ${money(Number(row.total_amount))}</span></td>
+          <td class="nowrap c-date">${formatDateTime(row.occurred_at)}</td>
+          <td class="c-title">${escapeHTML(row.label)}</td>
+          <td class="hide-sm c-hide">${escapeHTML(categoryName(row.category_id))}</td>
+          <td class="hide-sm c-hide">${escapeHTML(partyName(row.party_id))}</td>
+          <td class="r nowrap c-amount"><span class="${outgoing ? "amt-dep" : "amt-rec"}">${outgoing ? "−" : "+"} ${money(Number(row.total_amount))}</span></td>
         </tr>`;
     }).join("") : `<tr><td colspan="5" class="empty">Aucun mouvement sur ce compte.</td></tr>`;
   } catch (error) {
@@ -635,9 +645,35 @@ async function loadMovements() {
   }
 }
 
-// ---------- Événements de la navigation et des pages ----------
 function bindPageEvents() {
   $("menu-btn").addEventListener("click", openSidebar);
+
+  document.querySelectorAll(".tab[data-page]").forEach(tab => {
+    tab.addEventListener("click", () => showPage(tab.dataset.page));
+  });
+  $("tab-more").addEventListener("click", openSheet);
+
+  $("more-sheet").addEventListener("click", event => {
+    if (event.target.closest("[data-close-sheet]")) {
+      closeSheet();
+      return;
+    }
+
+    const item = event.target.closest("button");
+    if (!item) return;
+
+    if (item.dataset.page) {
+      showPage(item.dataset.page);
+    } else if (item.dataset.act) {
+      closeSheet();
+      $({ closing: "open-closing", refresh: "refresh", settings: "open-settings" }[item.dataset.act]).click();
+    }
+  });
+
+  $("tx-filter-toggle").addEventListener("click", () => {
+    const open = $("tx-filters").classList.toggle("open");
+    $("tx-filter-toggle").setAttribute("aria-expanded", String(open));
+  });
   $("scrim").addEventListener("click", closeSidebar);
 
   document.querySelectorAll(".nav-item[data-page]").forEach(item => {
@@ -648,10 +684,9 @@ function bindPageEvents() {
     if (event.target === $("form-modal")) closeModal();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") { closeModal(); closeSidebar(); }
+    if (event.key === "Escape") { closeModal(); closeSidebar(); closeSheet(); }
   });
 
-  // Tableau de bord
   $("dash-presets").addEventListener("click", event => {
     const button = event.target.closest(".seg-btn");
     if (!button) return;
@@ -662,7 +697,6 @@ function bindPageEvents() {
   $("dash-go-treasury").addEventListener("click", () => showPage("tresorerie"));
   $("dash-go-credits").addEventListener("click", () => showPage("creances"));
 
-  // Transactions
   ["tx-preset", "tx-flow", "tx-payment", "tx-status", "tx-account", "tx-from", "tx-to"].forEach(id => {
     $(id).addEventListener("change", () => {
       $("tx-custom").classList.toggle("hidden", $("tx-preset").value !== "custom");
@@ -694,7 +728,6 @@ function bindPageEvents() {
     }
   });
 
-  // Trésorerie
   $("treasury-cards").addEventListener("click", event => {
     const card = event.target.closest("[data-account]");
     if (!card) return;

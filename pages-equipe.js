@@ -1,13 +1,11 @@
 "use strict";
 
-// Équipe : membres de la boutique et invitations par code (réservé au propriétaire).
-
 const team = { run: 0, members: [] };
 
 const formatCode = code => String(code || "").match(/.{1,4}/g)?.join("-") || "";
 
 function appAddress() {
-  return window.location.href.split("#")[0].split("?")[0].replace(/index\.html$/, "");
+  return window.location.href.split("#")[0].split("?")[0];
 }
 
 function invitationText(code) {
@@ -52,10 +50,10 @@ async function loadTeam() {
 
       return `
         <tr>
-          <td><b>${escapeHTML(displayLogin(member.login))}</b>${member.is_you ? ' <span class="badge badge-pay">Vous</span>' : ""}</td>
-          <td><span class="badge ${owner ? "badge-rec" : "badge-pay"}">${escapeHTML(ROLE_LABEL[member.role] || member.role)}</span></td>
-          <td class="hide-sm nowrap">${formatDay(member.joined_at.slice(0, 10))}</td>
-          <td class="nowrap">${actions}</td>
+          <td class="c-title"><b>${escapeHTML(displayLogin(member.login))}</b>${member.is_you ? ' <span class="badge badge-pay">Vous</span>' : ""}</td>
+          <td class="c-amount"><span class="badge ${owner ? "badge-rec" : "badge-pay"}">${escapeHTML(ROLE_LABEL[member.role] || member.role)}</span></td>
+          <td class="hide-sm nowrap c-date">Depuis le ${formatDay(member.joined_at.slice(0, 10))}</td>
+          <td class="nowrap c-action">${actions}</td>
         </tr>`;
     }).join("") || emptyRow(4, "Aucun membre.");
 
@@ -64,10 +62,10 @@ async function loadTeam() {
 
       return `
         <tr class="${expired ? "row-cancelled" : ""}">
-          <td><b class="code">${formatCode(invitation.code)}</b></td>
-          <td>${escapeHTML(ROLE_LABEL[invitation.role] || invitation.role)}</td>
-          <td class="hide-sm nowrap">${expired ? "Expiré" : formatDay(invitation.expires_at.slice(0, 10))}</td>
-          <td class="nowrap">
+          <td class="c-title"><b class="code">${formatCode(invitation.code)}</b></td>
+          <td class="c-amount">${escapeHTML(ROLE_LABEL[invitation.role] || invitation.role)}</td>
+          <td class="hide-sm nowrap c-date">${expired ? "Expiré" : "Expire le " + formatDay(invitation.expires_at.slice(0, 10))}</td>
+          <td class="nowrap c-action">
             ${expired ? "" : `<button class="mini" type="button" data-invite-copy="${invitation.code}">Copier</button>
             <a class="mini" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(invitationText(invitation.code))}">WhatsApp</a>`}
             <button class="mini mini-danger" type="button" data-invite-delete="${invitation.id}">Supprimer</button>
